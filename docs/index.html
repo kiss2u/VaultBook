@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaultBook 密匣 — 密码与验证器，一处安放</title>
+<meta name="description" content="VaultBook 密匣：账号与验证器合二为一的 Android 密码库。完全离线备份，数据不出手机，无隐私风险。">
+<style>
+  :root{
+    --bg:#0d0f14; --bg2:#12151d; --card:#171b25; --line:#232938;
+    --text:#eef1f7; --muted:#9aa4b8; --accent:#4f8cff; --accent2:#7c5cff;
+    --gold:#e8b34b; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* nav */
+  nav{
+    position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);
+    background:rgba(13,15,20,.78);border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--text)}
+  .brand span{color:var(--gold)}
+  nav .links{display:flex;gap:22px;font-size:14.5px}
+  nav .links a{color:var(--muted)}
+  nav .links a:hover{color:var(--text);text-decoration:none}
+
+  /* hero */
+  .hero{
+    text-align:center;padding:96px 0 72px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(640px 340px at 50% -60px,rgba(79,140,255,.20),transparent 70%),
+      radial-gradient(520px 300px at 82% 10%,rgba(124,92,255,.14),transparent 70%),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+  }
+  .hero .badge{
+    display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:999px;
+    font-size:13px;color:var(--muted);background:rgba(255,255,255,.03);margin-bottom:26px;
+  }
+  .hero .badge b{color:var(--gold);font-weight:600}
+  .hero h1{font-size:clamp(44px,8vw,76px);line-height:1.12;letter-spacing:.01em}
+  .hero h1 .cn{
+    background:linear-gradient(120deg,var(--gold),#f4d488);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .tagline{font-size:clamp(20px,3.4vw,28px);font-weight:600;margin-top:18px}
+  .hero .sub{color:var(--muted);font-size:16.5px;max-width:640px;margin:14px auto 0}
+  .hero .sub b{color:var(--text);font-weight:600}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:999px;
+    font-size:16px;font-weight:600;transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{
+    color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2));
+    box-shadow:0 10px 30px rgba(79,140,255,.35);
+  }
+  .btn-ghost{color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .hero .note{margin-top:16px;font-size:13.5px;color:var(--muted)}
+
+  section{padding:72px 0}
+  section h2{font-size:clamp(26px,4vw,36px);text-align:center;letter-spacing:.01em}
+  section .lead{text-align:center;color:var(--muted);margin:12px auto 0;max-width:620px;font-size:16px}
+
+  /* video */
+  .video-box{
+    max-width:400px;margin:44px auto 0;border-radius:26px;overflow:hidden;
+    border:1px solid var(--line);background:#000;
+    box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.02);
+  }
+  .video-box video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+
+  /* screenshots */
+  .shots{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;
+  }
+  .shot{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;text-align:center;
+  }
+  .shot img{width:100%;max-width:250px;border-radius:14px;display:block;margin:0 auto}
+  .shot figcaption{margin-top:14px;font-size:15px;font-weight:600}
+  .shot p{color:var(--muted);font-size:13.5px;margin-top:4px}
+
+  /* features */
+  .features{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+    gap:20px;margin-top:44px;
+  }
+  .feature{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;transition:border-color .15s ease,transform .15s ease;
+  }
+  .feature:hover{border-color:#31405f;transform:translateY(-2px)}
+  .feature .icon{
+    width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    font-size:22px;margin-bottom:16px;
+    background:linear-gradient(135deg,rgba(79,140,255,.18),rgba(124,92,255,.18));
+    border:1px solid rgba(79,140,255,.25);
+  }
+  .feature h3{font-size:18px;margin-bottom:8px}
+  .feature p{color:var(--muted);font-size:14.5px}
+
+  /* security strip */
+  .strip{
+    background:linear-gradient(120deg,rgba(79,140,255,.10),rgba(124,92,255,.10));
+    border:1px solid var(--line);border-radius:22px;padding:40px 34px;text-align:center;
+  }
+  .strip h2{font-size:clamp(23px,3.6vw,32px)}
+  .strip p{color:var(--muted);max-width:680px;margin:14px auto 0;font-size:15.5px}
+  .strip p b{color:var(--text)}
+
+  /* download */
+  .download{text-align:center}
+  .download .cta{margin-top:30px}
+
+  footer{
+    border-top:1px solid var(--line);padding:36px 0 46px;text-align:center;
+    color:var(--muted);font-size:14px;
+  }
+  footer .flinks{margin-bottom:12px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+
+  @media (max-width:760px){
+    .hero{padding:64px 0 52px}
+    section{padding:52px 0}
+    .shots{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}
+    nav .links a.hide-m{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">VaultBook <span>密匣</span></div>
+    <div class="links">
+      <a href="#demo" class="hide-m">演示</a>
+      <a href="#features" class="hide-m">功能</a>
+      <a href="#download">下载</a>
+      <a href="https://github.com/kiss2u/VaultBook">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Android · <b>完全离线</b> · 无隐私风险</div>
+    <h1>VaultBook <span class="cn">密匣</span></h1>
+    <p class="tagline">密码与验证器，一处安放</p>
+    <p class="sub">账号密码与动态验证码合二为一，扫码即添加、跨查一搜即达。<b>完全离线备份，数据不出手机、不上云</b>，没有账号体系，没有隐私风险。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/kiss2u/VaultBook/releases/latest">下载最新版 APK</a>
+      <a class="btn btn-ghost" href="https://github.com/kiss2u/VaultBook">在 GitHub 查看源码</a>
+    </div>
+    <p class="note">覆盖安装升级即可，数据保留；请勿先卸载再安装。</p>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>28 秒看懂密匣</h2>
+    <p class="lead">解锁、账号与验证器合一、动态码实时刷新、扫码添加、跨查搜索、完全离线备份。</p>
+    <div class="video-box">
+      <video controls playsinline preload="metadata"
+             src="https://github.com/user-attachments/assets/ed620995-34b1-40ec-bb12-c2ae1848ecff"></video>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>界面一览</h2>
+    <p class="lead">简洁克制，打开就能用。</p>
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/accounts.svg" alt="账号列表" loading="lazy">
+        <figcaption>账号列表</figcaption>
+        <p>密码与关联验证器同列显示，动态码一目了然。</p>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/authenticator.svg" alt="验证器动态码" loading="lazy">
+        <figcaption>验证器</figcaption>
+        <p>动态码实时刷新，点按复制，倒计时清晰可见。</p>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/scanner.svg" alt="扫码添加" loading="lazy">
+        <figcaption>扫码添加</figcaption>
+        <p>全屏取景、取景框对准即识别，也可从图片导入。</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>为日常使用而做</h2>
+    <p class="lead">不堆功能，只把密码库和验证器这两件事做到顺手。</p>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">🔐</div>
+        <h3>账号 + 验证器合一</h3>
+        <p>一个账号可关联一个验证器，一份数据两处显示；也可独立存在。新建账号时同屏添加验证器、恢复码与恢复照片，不用跳来跳去。</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🔎</div>
+        <h3>跨查模糊搜索</h3>
+        <p>搜账号能找到关联验证器，搜验证器能反查账号；子序列模糊匹配，打几个字母就能定位，中英文都行。</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📷</div>
+        <h3>扫码即添加</h3>
+        <p>相机扫码、相册图片识别、手动输入密钥三种方式。解码先做黑白二值化处理，识别快而稳，正常大小二维码即扫即加。</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🛡️</div>
+        <h3>完全离线备份</h3>
+        <p>导出完整加密包（.vbz）自行保管，数据不出手机、不上云、不经过任何服务器，无隐私风险。换机导入即可恢复。</p>
+      </div>
+      <div class="feature">
+        <div class="icon">⬆️</div>
+        <h3>应用内更新</h3>
+        <p>新版由 GitHub Actions 自动构建发布，App 内检查更新、下载并校验签名后安装，不用再手动找安装包。</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🪶</div>
+        <h3>小而快</h3>
+        <p>纯原生实现，无臃肿框架，安装包约 1MB。启动、解锁、搜索都干脆利落。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="strip">
+      <h2>你的秘密，只在你的手机里</h2>
+      <p>VaultBook 没有云端账号、没有数据收集、没有第三方分析。密码库加密存储于本机，备份是<b>完全离线</b>的加密文件，由你自己决定放在哪里——<b>无隐私风险</b>。</p>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <div class="wrap">
+    <h2>下载 VaultBook</h2>
+    <p class="lead">最新正式版在 GitHub Releases，签名构建，覆盖安装升级、数据保留。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/kiss2u/VaultBook/releases/latest">前往 Releases 下载</a>
+      <a class="btn btn-ghost" href="https://github.com/kiss2u/VaultBook">GitHub 仓库</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="https://github.com/kiss2u/VaultBook">GitHub</a>
+      <a href="https://github.com/kiss2u/VaultBook/releases">Releases</a>
+      <a href="https://github.com/kiss2u/VaultBook/blob/main/LICENSE">许可证</a>
+    </div>
+    <p>VaultBook 密匣 · 采用 MITNC-1.0 许可证发布</p>
+    <p>Copyright (c) 2026 Joe (kiss2u) and Muse</p>
+  </div>
+</footer>
+
+</body>
+</html>
