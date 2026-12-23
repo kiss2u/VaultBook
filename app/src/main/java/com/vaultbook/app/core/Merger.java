@@ -22,11 +22,11 @@ public final class Merger {
         public boolean changed;
 
         public String summary() {
-            if (!changed) return "已是最新，无需同步";
+            if (!changed) return Lang.t(13);
             StringBuilder sb = new StringBuilder();
-            sb.append("合并完成：云端新增 ").append(newFromRemote)
-              .append(" 项，本地独有 ").append(localOnly).append(" 项");
-            if (conflicts > 0) sb.append("，").append(conflicts).append(" 项冲突按修改时间解决");
+            sb.append(Lang.t(14)).append(newFromRemote)
+              .append(Lang.t(15)).append(localOnly).append(Lang.t(16));
+            if (conflicts > 0) sb.append("，").append(conflicts).append(Lang.t(17));
             return sb.toString();
         }
     }

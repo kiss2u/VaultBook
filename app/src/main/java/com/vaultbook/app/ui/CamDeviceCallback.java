@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.hardware.camera2.CameraDevice;
+import com.vaultbook.app.core.Lang;
 
 /** CameraDevice state callback. */
 public final class CamDeviceCallback extends CameraDevice.StateCallback {
@@ -12,12 +13,12 @@ public final class CamDeviceCallback extends CameraDevice.StateCallback {
     @Override public void onDisconnected(CameraDevice camera) {
         camera.close();
         activity.deviceClosed();
-        activity.toastOnUi("相机已断开");
+        activity.toastOnUi(Lang.t(246));
     }
 
     @Override public void onError(CameraDevice camera, int error) {
         camera.close();
         activity.deviceClosed();
-        activity.toastOnUi("相机出错: " + error);
+        activity.toastOnUi(Lang.t(247) + error);
     }
 }

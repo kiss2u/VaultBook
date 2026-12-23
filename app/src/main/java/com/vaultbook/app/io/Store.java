@@ -1,6 +1,7 @@
 package com.vaultbook.app.io;
 
 import android.content.Context;
+import com.vaultbook.app.core.Lang;
 import android.content.SharedPreferences;
 
 import com.vaultbook.app.core.Crypto;
@@ -71,18 +72,18 @@ public final class Store {
 
     public void restoreBackup() throws Exception {
         File bak = backupFile();
-        if (!bak.exists()) throw new IllegalStateException("没有可用备份");
+        if (!bak.exists()) throw new IllegalStateException(Lang.t(32));
         byte[] b = readRaw(bak);
         File tmp = new File(dir, "vault.restore.tmp");
         writeRaw(tmp, b);
         File target = vaultFile();
         if (target.exists()) target.delete();
-        if (!tmp.renameTo(target)) throw new IllegalStateException("恢复失败");
+        if (!tmp.renameTo(target)) throw new IllegalStateException(Lang.t(33));
     }
 
     public VaultDoc open(char[] password) throws Exception {
         byte[] env = readEnvelope();
-        if (env == null) throw new IllegalStateException("本地还没有保险库");
+        if (env == null) throw new IllegalStateException(Lang.t(34));
         byte[] plain = Crypto.open(password, env);
         return VaultDoc.fromJsonString(new String(plain, StandardCharsets.UTF_8));
     }

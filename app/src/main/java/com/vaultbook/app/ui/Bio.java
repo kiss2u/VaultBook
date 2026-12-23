@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.app.Activity;
+import com.vaultbook.app.core.Lang;
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
@@ -43,7 +44,7 @@ import javax.crypto.spec.GCMParameterSpec;
  *     only allow BIOMETRIC_STRONG (never WEAK, never DEVICE_CREDENTIAL).
  *   - "Can't have both negative button behavior and device credential
  *     enabled": because DEVICE_CREDENTIAL is excluded above, the negative
- *     button ("使用主密码") is legal and used as the cancel path.
+ *     button (Lang.t(233)) is legal and used as the cancel path.
  *
  * Storage format: "base64(iv):base64(ciphertext)" in SharedPreferences.
  */
@@ -148,10 +149,10 @@ public final class Bio {
                 c.init(Cipher.ENCRYPT_MODE, k);          // legal; doFinal needs auth
                 byte[] iv = c.getIV();
                 if (iv == null || iv.length == 0) {
-                    fail(onError, "加密器未返回 IV，无法启用");
+                    fail(onError, Lang.t(234));
                     return;
                 }
-                prompt(a, "启用生物识别解锁", "使用指纹快速解锁", c,
+                prompt(a, Lang.t(235), Lang.t(236), c,
                         new BioEnrollCallback(password, iv,
                                 packed -> {
                                     prefs.putString("bio_wrapped", packed);
@@ -167,7 +168,7 @@ public final class Bio {
     public static void decrypt(final Activity a, final java.util.function.BiConsumer<char[], String> cb) {
         final com.vaultbook.app.io.Prefs prefs = new com.vaultbook.app.io.Prefs(a);
         String packed = prefs.getString("bio_wrapped", "");
-        if (packed.isEmpty()) { cb.accept(null, "未启用生物识别解锁"); return; }
+        if (packed.isEmpty()) { cb.accept(null, Lang.t(237)); return; }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
             fallback(a, packed, cb);
             return;
@@ -180,7 +181,7 @@ public final class Bio {
             ct = Base64.decode(parts[1], Base64.NO_WRAP);
         } catch (Exception e) {
             prefs.putString("bio_wrapped", "");
-            cb.accept(null, "数据损坏，请重新启用生物识别解锁");
+            cb.accept(null, Lang.t(238));
             return;
         }
         try {
@@ -191,10 +192,10 @@ public final class Bio {
             } catch (android.security.keystore.KeyPermanentlyInvalidatedException e) {
                 // Biometric set changed: the wrap can never be opened again.
                 forget(prefs);
-                cb.accept(null, "生物识别信息已变更，请重新启用生物识别解锁");
+                cb.accept(null, Lang.t(239));
                 return;
             }
-            prompt(a, "解锁保险库", "使用指纹或主密码", c,
+            prompt(a, Lang.t(240), Lang.t(241), c,
                     new BioDecryptCallback(ct, cb));
         } catch (Exception e) {
             cb.accept(null, describe(e));
@@ -207,7 +208,7 @@ public final class Bio {
         BiometricPrompt.Builder b = new BiometricPrompt.Builder(a)
                 .setTitle(title)
                 .setSubtitle(subtitle)
-                .setNegativeButton("使用主密码", a.getMainExecutor(), (d, w) -> { });
+                .setNegativeButton(Lang.t(233), a.getMainExecutor(), (d, w) -> { });
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             // CryptoObject => strong biometrics only; device credential is illegal here.
             b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG);
@@ -223,9 +224,9 @@ public final class Bio {
     /** API 26-27 path: device-credential confirmation, then unwrap without auth. */
     private static void fallback(Activity a, String packed, java.util.function.BiConsumer<char[], String> cb) {
         KeyguardManager km = (KeyguardManager) a.getSystemService(Context.KEYGUARD_SERVICE);
-        if (km == null || !km.isDeviceSecure()) { cb.accept(null, "尚未设置锁屏，无法验证"); return; }
-        android.content.Intent i = km.createConfirmDeviceCredentialIntent("解锁保险库", "请输入设备凭证");
-        if (i == null) { cb.accept(null, "未设置设备锁屏"); return; }
+        if (km == null || !km.isDeviceSecure()) { cb.accept(null, Lang.t(242)); return; }
+        android.content.Intent i = km.createConfirmDeviceCredentialIntent(Lang.t(240), Lang.t(243));
+        if (i == null) { cb.accept(null, Lang.t(244)); return; }
         pendingFallback = new Object[]{packed, cb};
         pendingActivity = a;
         a.startActivityForResult(i, 4001);
@@ -241,7 +242,7 @@ public final class Bio {
         @SuppressWarnings("unchecked")
         java.util.function.BiConsumer<char[], String> cb =
                 (java.util.function.BiConsumer<char[], String>) p[1];
-        if (resultCode != Activity.RESULT_OK) { cb.accept(null, "已取消"); return; }
+        if (resultCode != Activity.RESULT_OK) { cb.accept(null, Lang.t(245)); return; }
         try {
             String[] parts = splitPacked((String) p[0]);
             byte[] iv = Base64.decode(parts[0], Base64.NO_WRAP);

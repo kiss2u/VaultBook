@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.app.Activity;
+import com.vaultbook.app.core.Lang;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
@@ -48,24 +49,24 @@ public final class UpdateManager {
 
     /** Settings entry: always reports the outcome. */
     public static void checkManual(BaseActivity a) {
-        AlertDialog wait = Dialogs.progress(a, "正在检查更新…");
+        AlertDialog wait = Dialogs.progress(a, Lang.t(567));
         new Thread(() -> {
             Result res = fetchLatest();
             a.runOnUiThread(() -> {
                 wait.dismiss();
                 if (a.isFinishing()) return;
                 if (res.error != null) {
-                    Dialogs.info(a, "检查更新失败", res.error);
+                    Dialogs.info(a, Lang.t(568), res.error);
                     return;
                 }
                 UpdateCheck.Decision d = UpdateCheck.decide(currentVersion(a), res.release);
                 if (d == UpdateCheck.Decision.UP_TO_DATE) {
-                    Dialogs.info(a, "已是最新版本", "当前版本 " + currentVersion(a) + "。");
+                    Dialogs.info(a, Lang.t(569), Lang.t(570) + currentVersion(a) + "。");
                 } else if (d == UpdateCheck.Decision.NO_APK_ASSET) {
-                    Dialogs.info(a, "发现新版本", "新版本 " + res.release.versionName
-                            + " 已发布，但没有可下载的安装包，请稍后再试。");
+                    Dialogs.info(a, Lang.t(571), Lang.t(572) + res.release.versionName
+                            + Lang.t(573));
                 } else if (d == UpdateCheck.Decision.BAD_PAYLOAD) {
-                    Dialogs.info(a, "检查更新失败", "更新信息无法解析，请稍后再试。");
+                    Dialogs.info(a, Lang.t(568), Lang.t(574));
                 } else {
                     showUpdateDialog(a, res.release);
                 }
@@ -98,10 +99,10 @@ public final class UpdateManager {
     }
 
     private static void showUpdateDialog(BaseActivity a, UpdateCheck.Release r) {
-        String msg = "当前 " + currentVersion(a) + " → 新版本 " + r.versionName
-                + (r.apkSize > 0 ? "（约 " + Math.max(1, r.apkSize / 1024 / 1024) + " MB）" : "")
+        String msg = Lang.t(460) + currentVersion(a) + Lang.t(575) + r.versionName
+                + (r.apkSize > 0 ? Lang.t(576) + Math.max(1, r.apkSize / 1024 / 1024) + " MB）" : "")
                 + (r.notes.isEmpty() ? "" : "\n\n" + truncate(r.notes, 600));
-        Dialogs.confirm(a, "发现新版本", msg, "下载并更新", "以后再说", false,
+        Dialogs.confirm(a, Lang.t(571), msg, Lang.t(577), Lang.t(578), false,
                 () -> downloadAndInstall(a, r));
     }
 
@@ -109,20 +110,20 @@ public final class UpdateManager {
         File dir = UpdateFileProvider.updateDir(a);
         long free = dir.getUsableSpace();
         if (!UpdateCheck.hasEnoughSpace(free, r.apkSize)) {
-            Dialogs.info(a, "空间不足", "设备剩余空间不足以下载更新，请清理后再试。");
+            Dialogs.info(a, Lang.t(579), Lang.t(580));
             return;
         }
         if (Build.VERSION.SDK_INT >= 26
                 && !a.getPackageManager().canRequestPackageInstalls()) {
-            Dialogs.confirm(a, "需要安装权限",
-                    "更新需要允许密匣安装应用。点确定去系统设置里开启，回来再点检查更新。",
-                    "去设置", "取消", false, () -> {
+            Dialogs.confirm(a, Lang.t(581),
+                    Lang.t(582),
+                    Lang.t(377), Lang.t(164), false, () -> {
                         try {
                             a.startActivity(new Intent(
                                     Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                                     Uri.parse("package:" + a.getPackageName())));
                         } catch (Exception e) {
-                            a.toast("无法打开系统设置");
+                            a.toast(Lang.t(583));
                         }
                     });
             return;
@@ -130,7 +131,7 @@ public final class UpdateManager {
 
         ProgressBar bar = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);
-        TextView label = Ui.text(a, "正在下载…", 14, Ui.text(a), false);
+        TextView label = Ui.text(a, Lang.t(584), 14, Ui.text(a), false);
         android.widget.LinearLayout box = Ui.column(a);
         int pad = Ui.dp(a, 24);
         box.setPadding(pad, Ui.dp(a, 16), pad, Ui.dp(a, 8));
@@ -138,9 +139,9 @@ public final class UpdateManager {
         box.addView(Ui.space(a, 12));
         box.addView(bar);
         AtomicBoolean cancelled = new AtomicBoolean(false);
-        AlertDialog dlg = Dialogs.builder(a).setTitle("下载更新 " + r.versionName)
+        AlertDialog dlg = Dialogs.builder(a).setTitle(Lang.t(585) + r.versionName)
                 .setView(box).setCancelable(false)
-                .setNegativeButton("取消", (d, w) -> cancelled.set(true))
+                .setNegativeButton(Lang.t(164), (d, w) -> cancelled.set(true))
                 .create();
         dlg.show();
         Dialogs.paint(dlg, false);
@@ -150,19 +151,19 @@ public final class UpdateManager {
             String error = download(r, out, cancelled, pct ->
                     a.runOnUiThread(() -> {
                         bar.setProgress(pct);
-                        label.setText("正在下载… " + pct + "%");
+                        label.setText(Lang.t(586) + pct + "%");
                     }));
             a.runOnUiThread(() -> {
                 dlg.dismiss();
                 if (a.isFinishing()) return;
                 if (cancelled.get()) {
                     out.delete();
-                    a.toast("已取消更新");
+                    a.toast(Lang.t(587));
                     return;
                 }
                 if (error != null) {
                     out.delete();
-                    Dialogs.info(a, "下载失败", error);
+                    Dialogs.info(a, Lang.t(588), error);
                     return;
                 }
                 verifyAndInstall(a, r, out);
@@ -178,7 +179,7 @@ public final class UpdateManager {
         try {
             conn = open(r.apkUrl);
             int code = conn.getResponseCode();
-            if (code != 200) return "服务器返回 " + code + "，请稍后再试。";
+            if (code != 200) return Lang.t(528) + code + Lang.t(589);
             long total = conn.getContentLengthLong();
             if (total <= 0) total = r.apkSize;
             try (InputStream in = conn.getInputStream();
@@ -198,7 +199,7 @@ public final class UpdateManager {
             }
             return null;
         } catch (Exception e) {
-            return "网络异常：" + safeMsg(e);
+            return Lang.t(590) + safeMsg(e);
         } finally {
             if (conn != null) conn.disconnect();
         }
@@ -225,8 +226,8 @@ public final class UpdateManager {
                 if (a.isFinishing()) return;
                 if (v != UpdateCheck.VerifyResult.OK) {
                     apk.delete();
-                    Dialogs.info(a, "更新包校验失败", verifyMessage(v)
-                            + "\n已中止更新，当前版本不受影响。");
+                    Dialogs.info(a, Lang.t(591), verifyMessage(v)
+                            + Lang.t(592));
                     return;
                 }
                 Intent install = new Intent(Intent.ACTION_VIEW);
@@ -237,7 +238,7 @@ public final class UpdateManager {
                 try {
                     a.startActivity(install);
                 } catch (Exception e) {
-                    Dialogs.info(a, "无法打开安装器", safeMsg(e));
+                    Dialogs.info(a, Lang.t(593), safeMsg(e));
                 }
             });
         }, "update-verify").start();
@@ -245,12 +246,12 @@ public final class UpdateManager {
 
     private static String verifyMessage(UpdateCheck.VerifyResult v) {
         switch (v) {
-            case SIZE_MISMATCH: return "下载文件大小不对，可能下载不完整。";
-            case SHA256_MISMATCH: return "文件校验和不匹配，文件可能损坏或被篡改。";
-            case PACKAGE_MISMATCH: return "安装包不是密匣。";
-            case SIGNATURE_MISMATCH: return "安装包签名与当前应用不一致，拒绝安装。";
-            case MISSING_FILE: return "下载文件不存在。";
-            default: return "校验未通过。";
+            case SIZE_MISMATCH: return Lang.t(594);
+            case SHA256_MISMATCH: return Lang.t(595);
+            case PACKAGE_MISMATCH: return Lang.t(596);
+            case SIGNATURE_MISMATCH: return Lang.t(597);
+            case MISSING_FILE: return Lang.t(598);
+            default: return Lang.t(599);
         }
     }
 
@@ -307,11 +308,11 @@ public final class UpdateManager {
             conn.setRequestProperty("Accept", "application/vnd.github+json");
             int code = conn.getResponseCode();
             if (code == 404) {
-                res.error = "还没有发布过正式版本。";
+                res.error = Lang.t(600);
                 return res;
             }
             if (code != 200) {
-                res.error = "服务器返回 " + code + "，请稍后再试。";
+                res.error = Lang.t(528) + code + Lang.t(589);
                 return res;
             }
             String body;
@@ -326,10 +327,10 @@ public final class UpdateManager {
                 body = bos.toString("UTF-8");
             }
             res.release = UpdateCheck.parseRelease(body);
-            if (res.release == null) res.error = "更新信息无法解析，请稍后再试。";
+            if (res.release == null) res.error = Lang.t(574);
             return res;
         } catch (Exception e) {
-            res.error = "网络异常：" + safeMsg(e);
+            res.error = Lang.t(590) + safeMsg(e);
             return res;
         } finally {
             if (conn != null) conn.disconnect();

@@ -1,6 +1,7 @@
 package com.vaultbook.app.io;
 
 import android.content.Context;
+import com.vaultbook.app.core.Lang;
 import android.os.Build;
 
 import com.vaultbook.app.core.VaultDoc;
@@ -31,14 +32,14 @@ public final class SyncService {
                     ctx.getSystemService(android.net.ConnectivityManager.class);
             android.net.NetworkInfo ni = cm != null ? cm.getActiveNetworkInfo() : null;
             if (ni == null || !ni.isConnectedOrConnecting()) {
-                r.ok = false; r.message = "仅 Wi-Fi 同步，当前网络不可用"; return r;
+                r.ok = false; r.message = Lang.t(35); return r;
             }
             if (ni.getType() != android.net.ConnectivityManager.TYPE_WIFI) {
-                r.ok = false; r.message = "仅 Wi-Fi 同步，请切换到 Wi-Fi"; return r;
+                r.ok = false; r.message = Lang.t(36); return r;
             }
         }
         if (local.webdav == null || !local.webdav.configured()) {
-            r.ok = false; r.message = "未配置 WebDAV";
+            r.ok = false; r.message = Lang.t(37);
             return r;
         }
         WebDavClient client = new WebDavClient(local.webdav);
@@ -49,7 +50,7 @@ public final class SyncService {
 
             if (!remoteMissing && !forceUpload && !remoteEtag.isEmpty()
                     && remoteEtag.equals(local.webdav.remoteEtag)) {
-                r.ok = true; r.changed = false; r.message = "云端没有变化";
+                r.ok = true; r.changed = false; r.message = Lang.t(38);
                 local.webdav.lastSyncAt = System.currentTimeMillis();
                 store.save(session.password(), local);
                 return r;
@@ -59,7 +60,7 @@ public final class SyncService {
                 WebDavClient.Response get = client.getFile();
                 if (!get.ok()) {
                     r.ok = false;
-                    r.message = "下载失败: " + get.statusLine + hint(get.status);
+                    r.message = Lang.t(39) + get.statusLine + hint(get.status);
                     return r;
                 }
                 byte[] remoteBytes = get.body;
@@ -68,11 +69,11 @@ public final class SyncService {
                     plain = com.vaultbook.app.core.Crypto.open(session.password(), remoteBytes);
                 } catch (com.vaultbook.app.core.Crypto.WrongPasswordException e) {
                     r.ok = false;
-                    r.message = "云端文件无法用当前主密码解密（可能来自另一套密码）";
+                    r.message = Lang.t(40);
                     return r;
                 } catch (Exception e) {
                     r.ok = false;
-                    r.message = "云端文件格式错误: " + e.getMessage();
+                    r.message = Lang.t(41) + e.getMessage();
                     return r;
                 }
                 VaultDoc remote = VaultDoc.fromJsonString(new String(plain, StandardCharsets.UTF_8));
@@ -89,7 +90,7 @@ public final class SyncService {
                     WebDavClient.Response put = client.putFile(out);
                     if (!put.ok()) {
                         r.ok = false;
-                        r.message = "上传失败: " + put.statusLine + hint(put.status);
+                        r.message = Lang.t(42) + put.statusLine + hint(put.status);
                         return r;
                     }
                     local.webdav.remoteEtag = safe(put.etag());
@@ -111,24 +112,24 @@ public final class SyncService {
                 WebDavClient.Response put = client.putFile(out);
                 if (!put.ok()) {
                     r.ok = false;
-                    r.message = "上传失败: " + put.statusLine + hint(put.status);
+                    r.message = Lang.t(42) + put.statusLine + hint(put.status);
                     return r;
                 }
                 local.webdav.remoteEtag = safe(put.etag());
                 store.save(session.password(), local);
-                r.ok = true; r.changed = false; r.message = "已上传到云端（首次同步）";
+                r.ok = true; r.changed = false; r.message = Lang.t(43);
                 return r;
             }
         } catch (java.net.UnknownHostException e) {
-            r.ok = false; r.message = "无法连接服务器，请检查地址与网络";
+            r.ok = false; r.message = Lang.t(44);
         } catch (java.net.ConnectException e) {
-            r.ok = false; r.message = "连接被拒绝，请检查 WebDAV 地址与端口";
+            r.ok = false; r.message = Lang.t(45);
         } catch (javax.net.ssl.SSLException e) {
-            r.ok = false; r.message = "TLS 证书校验失败：" + e.getMessage();
+            r.ok = false; r.message = Lang.t(46) + e.getMessage();
         } catch (WebDavClient.WebDavException e) {
             r.ok = false; r.message = e.getMessage() + hint(e.status);
         } catch (Exception e) {
-            r.ok = false; r.message = "同步失败: " + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+            r.ok = false; r.message = Lang.t(47) + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
         }
         return r;
     }
@@ -153,27 +154,27 @@ public final class SyncService {
             if (remoteUp.isEmpty() && localDown.isEmpty()) return "";
             com.vaultbook.app.io.WebDavClient client = new com.vaultbook.app.io.WebDavClient(cfg);
             client.ensureAttachmentsDir(cfg);
-            StringBuilder sb = new StringBuilder("，附件：");
+            StringBuilder sb = new StringBuilder(Lang.t(48));
             for (String n : localDown) {
                 String url = client.attachmentUrl(cfg, n);
                 WebDavClient.Response g = null;
                 try { g = client.get(url); } catch (Exception ignored) {}
                 if (g != null && g.ok()) {
-                    try { atts.putRaw(n, g.body); sb.append("已下载「").append(n).append("」"); }
-                    catch (Exception ignored) { sb.append("忽略「").append(n).append("」"); }
-                } else sb.append("未下载「").append(n).append("」");
+                    try { atts.putRaw(n, g.body); sb.append(Lang.t(49)).append(n).append("」"); }
+                    catch (Exception ignored) { sb.append(Lang.t(50)).append(n).append("」"); }
+                } else sb.append(Lang.t(51)).append(n).append("」");
             }
             for (String n : remoteUp) {
                 if (!atts.exists(n)) continue;
                 String url = client.attachmentUrl(cfg, n);
                 try {
                     client.put(url, atts.rawEnvelope(n));
-                    sb.append("已上传「").append(n).append("」");
-                } catch (Exception ignored) { sb.append("未上传「").append(n).append("」"); }
+                    sb.append(Lang.t(52)).append(n).append("」");
+                } catch (Exception ignored) { sb.append(Lang.t(53)).append(n).append("」"); }
             }
             return sb.toString();
         } catch (Exception e) {
-            return "，附件同步失败: " + (e.getMessage() == null ? "" : e.getMessage());
+            return Lang.t(54) + (e.getMessage() == null ? "" : e.getMessage());
         }
     }
 
@@ -185,13 +186,13 @@ public final class SyncService {
 
     public static String hint(int status) {
         switch (status) {
-            case 401: return "（认证失败：用户名或密码错误）";
-            case 403: return "（无权限：检查账号权限或目录）";
-            case 404: return "（文件/目录不存在）";
-            case 409: return "（远程目录缺失）";
-            case 413: return "（文件过大被服务器拒绝）";
-            case 423: return "（资源被锁定）";
-            case 507: return "（云端空间不足）";
+            case 401: return Lang.t(55);
+            case 403: return Lang.t(56);
+            case 404: return Lang.t(57);
+            case 409: return Lang.t(58);
+            case 413: return Lang.t(59);
+            case 423: return Lang.t(60);
+            case 507: return Lang.t(61);
             default: return "";
         }
     }
@@ -203,17 +204,17 @@ public final class SyncService {
     public String runBackground(char[] password) {
         try {
             VaultDoc doc = store.open(password);
-            if (!doc.webdav.configured()) return "未配置 WebDAV";
+            if (!doc.webdav.configured()) return Lang.t(37);
             WebDavClient client = new WebDavClient(doc.webdav);
             WebDavClient.Response head = client.headFile();
             String etag = head.ok() ? safe(head.etag()) : "";
             if (!head.missing() && !etag.isEmpty() && etag.equals(doc.webdav.remoteEtag)) {
-                return "云端没有变化";
+                return Lang.t(38);
             }
             VaultDoc remote = null;
             if (!head.missing()) {
                 WebDavClient.Response get = client.getFile();
-                if (!get.ok()) return "下载失败: " + get.statusLine;
+                if (!get.ok()) return Lang.t(39) + get.statusLine;
                 byte[] plain = com.vaultbook.app.core.Crypto.open(password, get.body);
                 remote = VaultDoc.fromJsonString(new String(plain, StandardCharsets.UTF_8));
             }
@@ -234,7 +235,7 @@ public final class SyncService {
             }
             return mr.summary();
         } catch (Exception e) {
-            return "同步失败: " + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+            return Lang.t(47) + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
         }
     }
 }

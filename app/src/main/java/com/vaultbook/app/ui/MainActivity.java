@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.app.AlertDialog;
+import com.vaultbook.app.core.Lang;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -101,7 +102,7 @@ public class MainActivity extends BaseActivity {
         // header
         LinearLayout header = Ui.row(this);
         header.setPadding(Ui.dp(this, 20), Ui.dp(this, 14), Ui.dp(this, 12), Ui.dp(this, 6));
-        TextView title = Ui.text(this, "密匣", 24, Ui.text(this), true);
+        TextView title = Ui.text(this, Lang.t(68), 24, Ui.text(this), true);
         title.setLayoutParams(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         header.addView(title);
         syncBadge = Ui.text(this, "", 11, Ui.text2(this), false);
@@ -143,7 +144,7 @@ public class MainActivity extends BaseActivity {
         ilp.rightMargin = Ui.dp(this, 10);
         searchIcon.setLayoutParams(ilp);
         searchBar.addView(searchIcon);
-        EditText search = Ui.input(this, "搜索名称、账号、备注、验证器");
+        EditText search = Ui.input(this, Lang.t(311));
         search.setSingleLine(true);
         search.setBackground(null);
         search.setGravity(android.view.Gravity.CENTER_VERTICAL);
@@ -209,8 +210,8 @@ public class MainActivity extends BaseActivity {
     private void updateTabs() {
         int countA = app.getSession().vaultDoc().accountCount();
         int countO = app.getSession().vaultDoc().otpCount();
-        tabAccounts.setText("账号 " + countA);
-        tabOtp.setText("验证器 " + countO);
+        tabAccounts.setText(Lang.t(312) + countA);
+        tabOtp.setText(Lang.t(313) + countO);
         int sel = Ui.primary(this);
         int normal = Ui.text2(this);
         if (tab == TAB_ACCOUNTS) {
@@ -247,8 +248,8 @@ public class MainActivity extends BaseActivity {
     private void renderAccounts() {
         List<AccountEntry> items = Search.rankedAccounts(app.getSession().vaultDoc(), query);
         if (items.isEmpty()) {
-            emptyState(query.isEmpty() ? "还没有账号" : "没有匹配的账号",
-                    query.isEmpty() ? "点右下角 + 添加第一个账号" : "换个关键词试试", R.drawable.ic_key);
+            emptyState(query.isEmpty() ? Lang.t(314) : Lang.t(315),
+                    query.isEmpty() ? Lang.t(316) : Lang.t(317), R.drawable.ic_key);
             return;
         }
         String lastGroup = null;
@@ -257,7 +258,7 @@ public class MainActivity extends BaseActivity {
                 String g = a.group == null ? "" : a.group.trim();
                 if (!g.equals(lastGroup)) {
                     lastGroup = g;
-                    TextView header = Ui.text(this, g.isEmpty() ? "未分组" : g, 12, Ui.text2(this), true);
+                    TextView header = Ui.text(this, g.isEmpty() ? Lang.t(318) : g, 12, Ui.text2(this), true);
                     header.setPadding(Ui.dp(this, 24), Ui.dp(this, 14), Ui.dp(this, 24), Ui.dp(this, 6));
                     contentList.addView(header);
                 }
@@ -318,7 +319,7 @@ public class MainActivity extends BaseActivity {
         card.addView(star);
         TextView copy = Ui.iconButton(this, R.drawable.ic_copy);
         copy.setOnClickListener(v -> {
-            ClipboardX.copy(this, "密码", a.password, app.prefs.clipboardClear());
+            ClipboardX.copy(this, Lang.t(99), a.password, app.prefs.clipboardClear());
         });
         card.addView(copy);
         TextView more = Ui.iconButton(this, R.drawable.ic_more);
@@ -332,8 +333,8 @@ public class MainActivity extends BaseActivity {
     private void renderOtps() {
         List<OtpEntry> items = Search.rankedOtps(app.getSession().vaultDoc(), query);
         if (items.isEmpty()) {
-            emptyState(query.isEmpty() ? "还没有验证器" : "没有匹配的验证器",
-                    query.isEmpty() ? "点右下角 + 添加，或扫描/粘贴 otpauth 链接" : "换个关键词试试", R.drawable.ic_shield);
+            emptyState(query.isEmpty() ? Lang.t(319) : Lang.t(320),
+                    query.isEmpty() ? Lang.t(321) : Lang.t(317), R.drawable.ic_shield);
             return;
         }
         for (OtpEntry e : items) contentList.addView(otpRow(e));
@@ -382,9 +383,9 @@ public class MainActivity extends BaseActivity {
         AccountEntry owner = app.getSession().vaultDoc().accountForOtp(e.id);
         String subText;
         if (owner != null) {
-            subText = "来自密码库 · " + owner.displayTitle();
+            subText = Lang.t(322) + owner.displayTitle();
         } else {
-            subText = e.displaySubtitle().isEmpty() ? ("每 " + e.period + " 秒") : e.displaySubtitle();
+            subText = e.displaySubtitle().isEmpty() ? (Lang.t(323) + e.period + Lang.t(324)).trim() : e.displaySubtitle();
         }
         TextView sub = Ui.text(this, subText, OtpRowMetrics.SUBTITLE_SP, Ui.text2(this), false);
         sub.setLineSpacing(0, 1f);
@@ -432,14 +433,14 @@ public class MainActivity extends BaseActivity {
     private void accountMenu(AccountEntry a) {
         final OtpEntry merged = app.getSession().vaultDoc().otpFor(a);
         String[] items = merged == null
-                ? new String[]{"查看详情", "编辑", "复制用户名", "复制密码", a.favorite ? "取消收藏" : "收藏", "删除"}
-                : new String[]{"查看详情", "编辑", "复制用户名", "复制密码", a.favorite ? "取消收藏" : "收藏", "打开关联验证器", "删除"};
+                ? new String[]{Lang.t(325), Lang.t(326), Lang.t(327), Lang.t(328), a.favorite ? Lang.t(329) : Lang.t(330), Lang.t(331)}
+                : new String[]{Lang.t(325), Lang.t(326), Lang.t(327), Lang.t(328), a.favorite ? Lang.t(329) : Lang.t(330), Lang.t(332), Lang.t(331)};
         Dialogs.sheet(this, a.displayTitle(), items, items.length - 1, idx -> {
             int i = Integer.parseInt(idx);
             if (i == 0) accountDetail(a);
             else if (i == 1) editAccount(a);
-            else if (i == 2) ClipboardX.copy(this, "用户名", a.username, false);
-            else if (i == 3) ClipboardX.copy(this, "密码", a.password, app.prefs.clipboardClear());
+            else if (i == 2) ClipboardX.copy(this, Lang.t(333), a.username, false);
+            else if (i == 3) ClipboardX.copy(this, Lang.t(99), a.password, app.prefs.clipboardClear());
             else if (i == 4) { a.favorite = !a.favorite; a.updatedAt = System.currentTimeMillis(); persist(); }
             else if (i == 5 && merged != null) editOtp(merged);
             else if (i == 5) deleteAccount(a);
@@ -452,7 +453,7 @@ public class MainActivity extends BaseActivity {
     private void deleteAccount(final AccountEntry a) {
         final OtpEntry merged = app.getSession().vaultDoc().otpFor(a);
         if (merged == null) {
-            Dialogs.confirm(this, "删除账号", "删除「" + a.displayTitle() + "」？此操作会同步到云端。", "删除", true, () -> {
+            Dialogs.confirm(this, Lang.t(334), Lang.t(335) + a.displayTitle() + Lang.t(336), Lang.t(331), true, () -> {
                 a.deletedAt = System.currentTimeMillis();
                 a.updatedAt = a.deletedAt;
                 app.drafts().clearForEntry(FormDraft.FORM_ACCOUNT, a.id);
@@ -460,13 +461,13 @@ public class MainActivity extends BaseActivity {
             });
             return;
         }
-        Dialogs.sheet(this, "删除「" + a.displayTitle() + "」", new String[]{
-                "删除账号和验证器", "删除账号，保留验证器为独立验证器"}, 0, idx -> {
+        Dialogs.sheet(this, Lang.t(335) + a.displayTitle() + "」", new String[]{
+                Lang.t(337), Lang.t(338)}, 0, idx -> {
             int i = Integer.parseInt(idx);
-            Dialogs.confirm(this, "确认删除", i == 0
-                            ? "账号和验证器都会删除，此操作会同步到云端。"
-                            : "账号会删除，验证器保留在验证器页，此操作会同步到云端。",
-                    "删除", true, () -> {
+            Dialogs.confirm(this, Lang.t(339), i == 0
+                            ? Lang.t(340)
+                            : Lang.t(341),
+                    Lang.t(331), true, () -> {
                         long now = System.currentTimeMillis();
                         a.deletedAt = now;
                         a.updatedAt = now;
@@ -484,8 +485,8 @@ public class MainActivity extends BaseActivity {
     private void otpMenu(OtpEntry e) {
         final AccountEntry owner = app.getSession().vaultDoc().accountForOtp(e.id);
         String[] items = owner == null
-                ? new String[]{"查看详情", "编辑", "复制当前验证码", "显示二维码 URI", e.favorite ? "取消收藏" : "收藏", "合并到账号", "删除"}
-                : new String[]{"查看详情", "编辑", "复制当前验证码", "显示二维码 URI", e.favorite ? "取消收藏" : "收藏", "打开关联账号", "删除"};
+                ? new String[]{Lang.t(325), Lang.t(326), Lang.t(342), Lang.t(343), e.favorite ? Lang.t(329) : Lang.t(330), Lang.t(344), Lang.t(331)}
+                : new String[]{Lang.t(325), Lang.t(326), Lang.t(342), Lang.t(343), e.favorite ? Lang.t(329) : Lang.t(330), Lang.t(345), Lang.t(331)};
         Dialogs.sheet(this, e.displayTitle(), items, items.length - 1, idx -> {
             int i = Integer.parseInt(idx);
             if (i == 0) otpDetail(e);
@@ -504,14 +505,14 @@ public class MainActivity extends BaseActivity {
      * secret (shown from the authenticator item menu). */
     private void mergeIntoAccount(final OtpEntry e) {
         final List<AccountEntry> items = app.getSession().vaultDoc().visibleAccounts();
-        if (items.isEmpty()) { toast("还没有可合并的账号"); return; }
+        if (items.isEmpty()) { toast(Lang.t(346)); return; }
         String[] labels = new String[items.size()];
         for (int i = 0; i < items.size(); i++) {
             AccountEntry a = items.get(i);
             OtpEntry own = app.getSession().vaultDoc().otpFor(a);
-            labels[i] = a.displayTitle() + (own == null ? "" : "（已有验证器：" + own.displayTitle() + "）");
+            labels[i] = a.displayTitle() + (own == null ? "" : Lang.t(347) + own.displayTitle() + "）");
         }
-        Dialogs.sheet(this, "合并到账号", labels, -1, idx ->
+        Dialogs.sheet(this, Lang.t(344), labels, -1, idx ->
                 confirmLinkOtp(items.get(Integer.parseInt(idx)), e));
     }
 
@@ -525,26 +526,26 @@ public class MainActivity extends BaseActivity {
         boolean replace = accountOtp != null && !accountOtp.id.equals(e.id);
         if (!move && !replace) {
             if (otpOwner != null) {
-                toast("「" + e.displayTitle() + "」已关联到此账号");
+                toast("「" + e.displayTitle() + Lang.t(348));
                 return;
             }
             int status = doc.tryLinkOtp(a, e, System.currentTimeMillis());
             if (status != VaultDoc.LINK_OK) { toast(linkErrorText(status)); return; }
             persist();
-            toast("已合并到「" + a.displayTitle() + "」");
+            toast(Lang.t(349) + a.displayTitle() + "」");
             return;
         }
         StringBuilder msg = new StringBuilder();
         if (move) {
-            msg.append("解除与「").append(otpOwner.displayTitle()).append("」的关联并移到这里。");
+            msg.append(Lang.t(169)).append(otpOwner.displayTitle()).append(Lang.t(170));
         }
         if (replace) {
             if (msg.length() > 0) msg.append("\n");
-            msg.append("账号当前关联「").append(accountOtp.displayTitle())
-                    .append("」，将解除关联；旧验证器会保留为独立验证器。");
+            msg.append(Lang.t(171)).append(accountOtp.displayTitle())
+                    .append(Lang.t(350));
         }
-        Dialogs.confirm(this, move ? "移动验证器" : "替换验证器", msg.toString(),
-                move ? "移动并关联" : "替换并关联", true, () -> {
+        Dialogs.confirm(this, move ? Lang.t(174) : Lang.t(175), msg.toString(),
+                move ? Lang.t(176) : Lang.t(177), true, () -> {
             long now = System.currentTimeMillis();
             int status;
             if (move) status = doc.moveOtp(a, e, now);
@@ -554,19 +555,19 @@ public class MainActivity extends BaseActivity {
                 return;
             }
             persist();
-            toast("已关联到「" + a.displayTitle() + "」");
+            toast(Lang.t(351) + a.displayTitle() + "」");
         });
     }
 
     private static String linkErrorText(int status) {
-        if (status == VaultDoc.LINK_ERR_OTP_OWNED) return "该验证器已属于其他账号";
-        if (status == VaultDoc.LINK_ERR_ACCOUNT_HAS_OTP) return "该账号已有其他验证器";
-        return "验证器或账号已不存在";
+        if (status == VaultDoc.LINK_ERR_OTP_OWNED) return Lang.t(352);
+        if (status == VaultDoc.LINK_ERR_ACCOUNT_HAS_OTP) return Lang.t(353);
+        return Lang.t(354);
     }
 
     private void deleteOtp(final OtpEntry e, final AccountEntry owner) {
         if (owner == null) {
-            Dialogs.confirm(this, "删除验证器", "删除「" + e.displayTitle() + "」？此操作会同步到云端。", "删除", true, () -> {
+            Dialogs.confirm(this, Lang.t(355), Lang.t(335) + e.displayTitle() + Lang.t(336), Lang.t(331), true, () -> {
                 e.deletedAt = System.currentTimeMillis();
                 e.updatedAt = e.deletedAt;
                 app.drafts().clearForEntry(FormDraft.FORM_OTP, e.id);
@@ -574,8 +575,8 @@ public class MainActivity extends BaseActivity {
             });
             return;
         }
-        Dialogs.sheet(this, "删除「" + e.displayTitle() + "」", new String[]{
-                "仅解除关联（账号保留）", "删除验证器（账号保留）"}, 1, idx -> {
+        Dialogs.sheet(this, Lang.t(335) + e.displayTitle() + "」", new String[]{
+                Lang.t(356), Lang.t(357)}, 1, idx -> {
             long now = System.currentTimeMillis();
             app.getSession().vaultDoc().unlinkAll(e.id, now);
             if (Integer.parseInt(idx) != 0) {
@@ -595,7 +596,7 @@ public class MainActivity extends BaseActivity {
         col.addView(title);
         AccountEntry owner = app.getSession().vaultDoc().accountForOtp(e.id);
         if (owner != null) {
-            TextView g = Ui.text(this, "来自密码库 · " + owner.displayTitle() + "  ›", 12, Ui.primary(this), true);
+            TextView g = Ui.text(this, Lang.t(322) + owner.displayTitle() + "  ›", 12, Ui.primary(this), true);
             g.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
             g.setOnClickListener(v -> {
                 dismissDialog();
@@ -615,19 +616,19 @@ public class MainActivity extends BaseActivity {
         code.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 12));
         code.setBackground(Ui.rounded(this, Ui.surfaceHigh(this), 14));
         col.addView(code);
-        TextView copy = Ui.ghostButton(this, "复制验证码");
+        TextView copy = Ui.ghostButton(this, Lang.t(358));
         LinearLayout.LayoutParams clp = Ui.match(Ui.dp(this, 46));
         clp.topMargin = Ui.dp(this, 10);
         copy.setLayoutParams(clp);
         copy.setOnClickListener(v -> ClipboardX.copy(this, e.displayTitle(),
                 Totp.sampleCode(e, System.currentTimeMillis() / 1000L), app.prefs.clipboardClear()));
         col.addView(copy);
-        addDetailField(col, "密钥", Base32.pretty(e.secret), false, () -> { });
-        addDetailField(col, "算法 / 周期 / 位数", e.algorithm + " · " + e.period + " 秒 · " + e.digits + " 位", false, () -> { });
-        if (!e.group.isEmpty()) addDetailField(col, "分组", e.group, false, () -> { });
-        if (!e.note.isEmpty()) addDetailField(col, "备注", e.note, true, () -> { });
+        addDetailField(col, Lang.t(359), Base32.pretty(e.secret), false, () -> { });
+        addDetailField(col, Lang.t(360), e.algorithm + " · " + e.period + Lang.t(118) + e.digits + Lang.t(119), false, () -> { });
+        if (!e.group.isEmpty()) addDetailField(col, Lang.t(101), e.group, false, () -> { });
+        if (!e.note.isEmpty()) addDetailField(col, Lang.t(103), e.note, true, () -> { });
         if (!e.recoveryCodes.isEmpty()) {
-            TextView l = Ui.text(this, "恢复码 / 备用码" + (e.recoveryCodes.size() > 0 ? "（" + e.recoveryCodes.size() + " 个）" : ""),
+            TextView l = Ui.text(this, Lang.t(361) + (e.recoveryCodes.size() > 0 ? "（" + e.recoveryCodes.size() + Lang.t(362) : ""),
                     11, Ui.text2(this), true);
             l.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 4));
             col.addView(l);
@@ -636,14 +637,14 @@ public class MainActivity extends BaseActivity {
             codes.setTypeface(Typeface.MONOSPACE);
             codes.setPadding(0, 0, 0, Ui.dp(this, 4));
             col.addView(codes);
-            TextView copyAll = Ui.text(this, "复制全部恢复码", 12, Ui.primary(this), false);
+            TextView copyAll = Ui.text(this, Lang.t(363), 12, Ui.primary(this), false);
             copyAll.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 8));
-            copyAll.setOnClickListener(v -> ClipboardX.copy(this, "恢复码", e.recoveryCodesText(), true));
+            copyAll.setOnClickListener(v -> ClipboardX.copy(this, Lang.t(364), e.recoveryCodesText(), true));
             col.addView(copyAll);
         }
-        if (!e.recoveryNote.isEmpty()) addDetailField(col, "恢复说明", e.recoveryNote, true, () -> { });
+        if (!e.recoveryNote.isEmpty()) addDetailField(col, Lang.t(365), e.recoveryNote, true, () -> { });
         if (!e.recoveryImages.isEmpty()) {
-            TextView l = Ui.text(this, "恢复密钥照片（点击查看）", 11, Ui.text2(this), true);
+            TextView l = Ui.text(this, Lang.t(366), 11, Ui.text2(this), true);
             l.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 2));
             col.addView(l);
             LinearLayout strip = Ui.row(this);
@@ -652,11 +653,11 @@ public class MainActivity extends BaseActivity {
         }
         col.addView(Ui.space(this, 14));
         LinearLayout actions = Ui.row(this);
-        TextView edit = Ui.ghostButton(this, "编辑");
+        TextView edit = Ui.ghostButton(this, Lang.t(326));
         edit.setLayoutParams(Ui.lp(0, Ui.dp(this, 48), 1f));
         edit.setOnClickListener(v -> { dismissDialog(); editOtp(e); });
         actions.addView(edit);
-        TextView del = Ui.dangerButton(this, "删除");
+        TextView del = Ui.dangerButton(this, Lang.t(331));
         LinearLayout.LayoutParams dlp = Ui.lp(0, Ui.dp(this, 48), 1f);
         dlp.leftMargin = Ui.dp(this, 10);
         del.setLayoutParams(dlp);
@@ -690,7 +691,7 @@ public class MainActivity extends BaseActivity {
             box.setPadding(Ui.dp(this, 12), Ui.dp(this, 8), Ui.dp(this, 12), Ui.dp(this, 8));
             LinearLayout labels = Ui.column(this);
             labels.setLayoutParams(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            TextView lt = Ui.text(this, "验证器 · " + linkedOtp.displayTitle(), 13, Ui.text(this), true);
+            TextView lt = Ui.text(this, Lang.t(367) + linkedOtp.displayTitle(), 13, Ui.text(this), true);
             labels.addView(lt);
             String sub = linkedOtp.displaySubtitle();
             if (!sub.isEmpty()) labels.addView(Ui.caption(this, sub));
@@ -704,13 +705,13 @@ public class MainActivity extends BaseActivity {
             col.addView(Ui.space(this, 6));
         }
 
-        addDetailField(col, "用户名", a.username, false, () -> {
+        addDetailField(col, Lang.t(333), a.username, false, () -> {
             a.username = lastFieldValue;
             a.updatedAt = System.currentTimeMillis();
             persist();
         });
         addPasswordField(col, a);
-        addDetailField(col, "网址", a.url, false, () -> {
+        addDetailField(col, Lang.t(100), a.url, false, () -> {
             a.url = lastFieldValue;
             a.updatedAt = System.currentTimeMillis();
             persist();
@@ -718,14 +719,14 @@ public class MainActivity extends BaseActivity {
         for (AccountEntry.ExtraField f : a.fields) {
             addExtraField(col, a, f);
         }
-        addDetailField(col, "备注", a.note, true, () -> {
+        addDetailField(col, Lang.t(103), a.note, true, () -> {
             a.note = lastFieldValue;
             a.updatedAt = System.currentTimeMillis();
             persist();
         });
         if (!a.attachments.isEmpty()) {
             col.addView(Ui.space(this, 8));
-            TextView l = Ui.text(this, "照片（点击查看）", 11, Ui.text2(this), true);
+            TextView l = Ui.text(this, Lang.t(368), 11, Ui.text2(this), true);
             col.addView(l);
             LinearLayout strip = Ui.row(this);
             strip.setPadding(0, Ui.dp(this, 6), 0, 0);
@@ -735,17 +736,17 @@ public class MainActivity extends BaseActivity {
 
         col.addView(Ui.space(this, 14));
         LinearLayout actions = Ui.row(this);
-        TextView edit = Ui.ghostButton(this, "编辑");
+        TextView edit = Ui.ghostButton(this, Lang.t(326));
         edit.setLayoutParams(Ui.lp(0, Ui.dp(this, 48), 1f));
         edit.setOnClickListener(v -> { dismissDialog(); editAccount(a); });
         actions.addView(edit);
-        TextView del = Ui.dangerButton(this, "删除");
+        TextView del = Ui.dangerButton(this, Lang.t(331));
         LinearLayout.LayoutParams dlp = Ui.lp(0, Ui.dp(this, 48), 1f);
         dlp.leftMargin = Ui.dp(this, 10);
         del.setLayoutParams(dlp);
         del.setOnClickListener(v -> {
             dismissDialog();
-            Dialogs.confirm(this, "删除账号", "删除「" + a.displayTitle() + "」？", "删除", true, () -> {
+            Dialogs.confirm(this, Lang.t(334), Lang.t(335) + a.displayTitle() + "」？", Lang.t(331), true, () -> {
                 a.deletedAt = System.currentTimeMillis();
                 a.updatedAt = a.deletedAt;
                 app.drafts().clearForEntry(FormDraft.FORM_ACCOUNT, a.id);
@@ -800,10 +801,10 @@ public class MainActivity extends BaseActivity {
         } else if (multiline) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = Ui.dp(this, 6);
-            TextView add = Ui.text(this, "＋ 添加" + label, 13, Ui.primary(this), false);
+            TextView add = Ui.text(this, Lang.t(369) + label, 13, Ui.primary(this), false);
             add.setLayoutParams(lp);
             add.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
-            add.setOnClickListener(v -> Dialogs.prompt(this, "添加" + label, label, "", false, text -> {
+            add.setOnClickListener(v -> Dialogs.prompt(this, Lang.t(163) + label, label, "", false, text -> {
                 lastFieldValue = text;
                 saver.save();
             }));
@@ -812,11 +813,11 @@ public class MainActivity extends BaseActivity {
     }
 
     private void addPasswordField(LinearLayout col, AccountEntry a) {
-        TextView l = Ui.text(this, "密码", 11, Ui.text2(this), true);
+        TextView l = Ui.text(this, Lang.t(99), 11, Ui.text2(this), true);
         l.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 2));
         col.addView(l);
         LinearLayout row = Ui.row(this);
-        TextView v = Ui.text(this, a.password.isEmpty() ? "（空）" : "••••••••••", 14, Ui.text(this), false);
+        TextView v = Ui.text(this, a.password.isEmpty() ? Lang.t(370) : "••••••••••", 14, Ui.text(this), false);
         v.setTypeface(Typeface.MONOSPACE);
         v.setLayoutParams(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(v);
@@ -824,26 +825,26 @@ public class MainActivity extends BaseActivity {
         TextView eye = Ui.iconButton(this, R.drawable.ic_eye);
         eye.setOnClickListener(x -> {
             shown[0] = !shown[0];
-            v.setText(a.password.isEmpty() ? "（空）" : (shown[0] ? a.password : "••••••••••"));
+            v.setText(a.password.isEmpty() ? Lang.t(370) : (shown[0] ? a.password : "••••••••••"));
             eye.setCompoundDrawablesWithIntrinsicBounds(shown[0] ? R.drawable.ic_eye_off : R.drawable.ic_eye, 0, 0, 0);
             eye.setCompoundDrawableTintList(android.content.res.ColorStateList.valueOf(Ui.text(this)));
             eye.setCompoundDrawablePadding(Ui.dp(this, 10));
         });
         row.addView(eye);
         TextView copy = Ui.iconButton(this, R.drawable.ic_copy);
-        copy.setOnClickListener(x -> ClipboardX.copy(this, "密码", a.password, app.prefs.clipboardClear()));
+        copy.setOnClickListener(x -> ClipboardX.copy(this, Lang.t(99), a.password, app.prefs.clipboardClear()));
         row.addView(copy);
         col.addView(row);
     }
 
     private void addExtraField(LinearLayout col, AccountEntry a, AccountEntry.ExtraField f) {
-        TextView l = Ui.text(this, f.label == null || f.label.isEmpty() ? "其他项目" : f.label,
+        TextView l = Ui.text(this, f.label == null || f.label.isEmpty() ? Lang.t(371) : f.label,
                 11, Ui.text2(this), true);
         l.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 2));
         col.addView(l);
         String shown = f.secret && !f.value.isEmpty() ? "••••••••" : f.value;
         LinearLayout row = Ui.row(this);
-        TextView v = Ui.text(this, shown.isEmpty() ? "（空）" : shown, 14, Ui.text(this), false);
+        TextView v = Ui.text(this, shown.isEmpty() ? Lang.t(370) : shown, 14, Ui.text(this), false);
         v.setTextIsSelectable(true);
         v.setLayoutParams(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(v);
@@ -872,7 +873,7 @@ public class MainActivity extends BaseActivity {
 
     private void showPhoto(String name) {
         android.graphics.Bitmap bmp = app.attachments().load(name, app.getSession().password());
-        if (bmp == null) { toast("无法解密照片"); return; }
+        if (bmp == null) { toast(Lang.t(188)); return; }
         ImageView iv = new ImageView(this);
         iv.setImageBitmap(bmp);
         iv.setAdjustViewBounds(true);
@@ -887,8 +888,8 @@ public class MainActivity extends BaseActivity {
 
     private void addNew() {
         if (tab == TAB_ACCOUNTS) {
-            String[] items = {"新建账号", "新建验证器", "扫描二维码/粘贴 otpauth"};
-            Dialogs.sheet(this, "添加", items, -1, idx -> {
+            String[] items = {Lang.t(92), Lang.t(372), Lang.t(373)};
+            Dialogs.sheet(this, Lang.t(163), items, -1, idx -> {
                 int i = Integer.parseInt(idx);
                 if (i == 0) startActivity(new Intent(this, AccountEditActivity.class));
                 else if (i == 1) startActivity(new Intent(this, OtpEditActivity.class));
@@ -915,7 +916,7 @@ public class MainActivity extends BaseActivity {
         try {
             app.store.save(app.getSession().password(), app.getSession().vaultDoc());
         } catch (Exception e) {
-            toast("保存失败: " + e.getMessage());
+            toast(Lang.t(221) + e.getMessage());
         }
         render();
         app.requestReSync(4000);
@@ -928,12 +929,12 @@ public class MainActivity extends BaseActivity {
             return;
         }
         syncBadge.setVisibility(View.VISIBLE);
-        syncBadge.setText("已同步");
+        syncBadge.setText(Lang.t(374));
     }
 
     private void openSync() {
         if (!app.getSession().vaultDoc().webdav.configured()) {
-            Dialogs.confirm(this, "WebDAV 同步", "还没有配置 WebDAV。现在去设置吗？", "去设置", false,
+            Dialogs.confirm(this, Lang.t(375), Lang.t(376), Lang.t(377), false,
                     () -> startActivity(new Intent(this, SyncActivity.class)));
             return;
         }
@@ -944,7 +945,7 @@ public class MainActivity extends BaseActivity {
         if (autoSyncRunning) return;
         autoSyncRunning = true;
         syncBadge.setVisibility(View.VISIBLE);
-        syncBadge.setText("同步中…");
+        syncBadge.setText(Lang.t(378));
         new Thread(() -> {
             com.vaultbook.app.io.SyncService.SyncResult r = app.sync.runOnce(app.getSession(), false);
             runOnUiThread(() -> {

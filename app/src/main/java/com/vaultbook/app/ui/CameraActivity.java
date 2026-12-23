@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.Manifest;
+import com.vaultbook.app.core.Lang;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -149,7 +150,7 @@ public class CameraActivity extends BaseActivity {
         close.setBackground(Ui.ripple(this, Ui.rounded(this, Color.TRANSPARENT, 50)));
         close.setOnClickListener(v -> finish());
         top.addView(close, new LinearLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44)));
-        TextView title = Ui.text(this, "扫码添加", 17, Color.WHITE, true);
+        TextView title = Ui.text(this, Lang.t(248), 17, Color.WHITE, true);
         title.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         top.addView(title, tlp);
@@ -172,7 +173,7 @@ public class CameraActivity extends BaseActivity {
         page.addView(guide, glp);
 
         // ---- Hint under the guide ----
-        hint = Ui.text(this, "把二维码对准框内，识别后自动填入", 13, Color.WHITE, false);
+        hint = Ui.text(this, Lang.t(249), 13, Color.WHITE, false);
         hint.setGravity(Gravity.CENTER);
         hint.setShadowLayer(4f, 0f, 1f, Color.parseColor("#99000000"));
         FrameLayout.LayoutParams hintLp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -193,7 +194,7 @@ public class CameraActivity extends BaseActivity {
 
         // ---- Bottom pill: image recognition (QR scanner mode only) ----
         if (qrOnly) {
-            TextView pick = pill("从图片识别");
+            TextView pick = pill(Lang.t(133));
             pick.setOnClickListener(v -> pickImage());
             FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(this, 48));
@@ -242,7 +243,7 @@ public class CameraActivity extends BaseActivity {
         try {
             startActivityForResult(i, REQ_IMAGE);
         } catch (Exception e) {
-            toast("无法打开图片选择器");
+            toast(Lang.t(250));
         }
     }
 
@@ -250,13 +251,13 @@ public class CameraActivity extends BaseActivity {
         super.onActivityResult(req, res, data);
         if (req != REQ_IMAGE || res != RESULT_OK || data == null || data.getData() == null) return;
         final android.net.Uri uri = data.getData();
-        toast("正在识别图片…");
+        toast(Lang.t(196));
         QrImages.decodeQrAsync(this, uri, main, decoded -> {
             if (decoded != null && resultSent.compareAndSet(false, true)) {
                 guide.setDone(true);
                 deliverQr(decoded);
             } else if (decoded == null) {
-                toast("没有识别到二维码，可换个更清晰的截图");
+                toast(Lang.t(197));
             }
         });
     }
@@ -267,7 +268,7 @@ public class CameraActivity extends BaseActivity {
         if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) {
             startCameraWhenReady();
         } else {
-            toast("需要相机权限才能拍照，可在系统设置中开启");
+            toast(Lang.t(251));
             finish();
         }
     }
@@ -339,7 +340,7 @@ public class CameraActivity extends BaseActivity {
         setDiagState("OPENING");
         try {
             CameraManager cm = (CameraManager) getSystemService(CAMERA_SERVICE);
-            if (cm == null) { opening = false; diagErr = "NO_CM"; updateDiag(); toast("没有可用相机"); return; }
+            if (cm == null) { opening = false; diagErr = "NO_CM"; updateDiag(); toast(Lang.t(252)); return; }
             cameraId = null;
             double bestScore = -2;
             for (String cid : cm.getCameraIdList()) {
@@ -356,7 +357,7 @@ public class CameraActivity extends BaseActivity {
                         active == null ? 0 : (long) active.width() * active.height());
                 if (score > bestScore) { bestScore = score; cameraId = cid; }
             }
-            if (cameraId == null) { opening = false; diagErr = "NO_CAM"; updateDiag(); toast("没有可用相机"); return; }
+            if (cameraId == null) { opening = false; diagErr = "NO_CAM"; updateDiag(); toast(Lang.t(252)); return; }
             Integer so = cm.getCameraCharacteristics(cameraId).get(CameraCharacteristics.SENSOR_ORIENTATION);
             if (so != null) sensorOrientation = so;
             CameraCharacteristics cc = cm.getCameraCharacteristics(cameraId);
@@ -387,13 +388,13 @@ public class CameraActivity extends BaseActivity {
             quitThread();
             diagErr = "OPEN_FAIL:" + e.getClass().getSimpleName();
             updateDiag();
-            toast("无法打开相机: " + e.getMessage());
+            toast(Lang.t(253) + e.getMessage());
         } catch (SecurityException e) {
             opening = false;
             quitThread();
             diagErr = "NO_PERM";
             updateDiag();
-            toast("没有相机权限");
+            toast(Lang.t(254));
         }
     }
 
@@ -590,14 +591,14 @@ public class CameraActivity extends BaseActivity {
     void onSessionConfigureFailed() {
         sessionPending.set(false);
         setDiagErr("CFG_FAIL");
-        toastOnUi("相机配置失败");
+        toastOnUi(Lang.t(255));
     }
 
     /** Called when the session configured but the repeating preview request
      * could not be submitted (configured, but no frames will ever arrive). */
     void onRepeatingFailed(String msg) {
         setDiagErr("PREVIEW_FAIL");
-        toastOnUi("预览失败: " + msg);
+        toastOnUi(Lang.t(256) + msg);
     }
 
     void createSession() {
@@ -630,7 +631,7 @@ public class CameraActivity extends BaseActivity {
         } catch (Exception e) {
             sessionPending.set(false);
             setDiagErr("SESSION_FAIL:" + e.getClass().getSimpleName());
-            toast("创建会话失败: " + e.getMessage());
+            toast(Lang.t(257) + e.getMessage());
         }
     }
 
@@ -675,7 +676,7 @@ public class CameraActivity extends BaseActivity {
         } catch (Exception e) {
             sessionPending.set(false);
             setDiagErr("SESSION_FAIL:" + e.getClass().getSimpleName());
-            toast("创建会话失败: " + e.getMessage());
+            toast(Lang.t(257) + e.getMessage());
         }
     }
 
@@ -699,14 +700,14 @@ public class CameraActivity extends BaseActivity {
             b.set(CaptureRequest.JPEG_ORIENTATION, captureRotation());
             session.capture(b.build(), new CamCaptureCallback(), handler);
         } catch (Exception e) {
-            failCapture("拍照失败: " + e.getMessage());
+            failCapture(Lang.t(258) + e.getMessage());
         }
     }
 
     void handleCapture(byte[] jpeg) {
         try {
             Bitmap bmp = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length);
-            if (bmp == null) { failCapture("解码照片失败"); return; }
+            if (bmp == null) { failCapture(Lang.t(259)); return; }
             Matrix m = new Matrix();
             m.postRotate(captureRotation());
             Bitmap rotated = Bitmap.createBitmap(bmp, 0, 0, bmp.getWidth(), bmp.getHeight(), m, true);
@@ -717,7 +718,7 @@ public class CameraActivity extends BaseActivity {
             if (qr == null && qrOnly) {
                 // Stay in the camera so the user can re-aim and retry instead of
                 // bouncing back to the form with nothing filled in.
-                failCapture("没有识别到二维码，请对准二维码再试一次");
+                failCapture(Lang.t(260));
                 return;
             }
             Intent result = new Intent();
@@ -730,14 +731,14 @@ public class CameraActivity extends BaseActivity {
                 ByteArrayOutputStream bos = new ByteArrayOutputStream();
                 rotated.compress(Bitmap.CompressFormat.JPEG, 88, bos);
                 String path = JpegPass.save(getCacheDir(), bos.toByteArray());
-                if (path == null) { failCapture("保存照片失败"); return; }
+                if (path == null) { failCapture(Lang.t(261)); return; }
                 result.putExtra("jpegPath", path);
             }
             if (qr != null && guide != null) guide.setDone(true);
             setResult(RESULT_OK, result);
             finish();
         } catch (Exception e) {
-            failCapture("处理照片失败: " + e.getMessage());
+            failCapture(Lang.t(262) + e.getMessage());
         }
     }
 
@@ -771,7 +772,7 @@ public class CameraActivity extends BaseActivity {
         }
         public void onImage() {
             Image img = reader.acquireLatestImage();
-            if (img == null) { activity.failCapture("没有取到照片"); return; }
+            if (img == null) { activity.failCapture(Lang.t(263)); return; }
             try {
                 ByteBuffer buf = img.getPlanes()[0].getBuffer();
                 byte[] data = new byte[buf.remaining()];
@@ -779,12 +780,12 @@ public class CameraActivity extends BaseActivity {
                 activity.clearJpegListener();
                 activity.runOnUiThread(new CaptureDelivery(activity, data));
             } catch (Exception e) {
-                activity.failCapture("没有取到照片");
+                activity.failCapture(Lang.t(263));
             } finally {
                 img.close();
             }
         }
-        public void onTimeout() { activity.failCapture("没有取到照片"); }
+        public void onTimeout() { activity.failCapture(Lang.t(263)); }
     }
 
     /** Downscale to at most 1280 on the long side before QR decode: faster and

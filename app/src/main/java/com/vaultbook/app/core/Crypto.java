@@ -69,13 +69,13 @@ public final class Crypto {
     }
 
     public static byte[] open(char[] password, byte[] envelope) throws Exception {
-        if (envelope == null || envelope.length < 33) throw new IllegalArgumentException("文件太短");
+        if (envelope == null || envelope.length < 33) throw new IllegalArgumentException(Lang.t(8));
         if (!new String(envelope, 0, 4, StandardCharsets.US_ASCII).equals(MAGIC))
-            throw new IllegalArgumentException("不是 VaultBook 加密文件");
+            throw new IllegalArgumentException(Lang.t(9));
         int version = envelope[4] & 0xff;
-        if (version != 1) throw new IllegalArgumentException("不支持的版本: " + version);
+        if (version != 1) throw new IllegalArgumentException(Lang.t(10) + version);
         int iterations = readInt(envelope, 5);
-        if (iterations < 10_000 || iterations > 5_000_000) throw new IllegalArgumentException("迭代次数异常");
+        if (iterations < 10_000 || iterations > 5_000_000) throw new IllegalArgumentException(Lang.t(11));
         byte[] salt = Arrays.copyOfRange(envelope, 9, 9 + SALT_LEN);
         byte[] iv = Arrays.copyOfRange(envelope, 9 + SALT_LEN, 9 + SALT_LEN + IV_LEN);
         int ctStart = 9 + SALT_LEN + IV_LEN + 8;
@@ -113,7 +113,7 @@ public final class Crypto {
     }
 
     public static final class WrongPasswordException extends Exception {
-        public WrongPasswordException() { super("密码错误或文件已损坏"); }
+        public WrongPasswordException() { super(Lang.t(12)); }
     }
 
     private static SecretKeySpec derive(char[] password, byte[] salt, int iterations) throws Exception {

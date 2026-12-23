@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.content.Intent;
+import com.vaultbook.app.core.Lang;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -90,7 +91,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         }
         if (id != null && app.getSession().findOtp(id) == null) {
             app.drafts().clearAll();
-            toast("验证器已不存在");
+            toast(Lang.t(379));
             finish();
             return true;
         }
@@ -153,8 +154,8 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         TextView back = Ui.iconButton(this, R.drawable.ic_back);
         back.setOnClickListener(v -> finish());
         bar.addView(back);
-        bar.addView(topTitle(id == null ? "新建验证器" : "编辑验证器"));
-        TextView save = Ui.text(this, "保存", 15, Ui.primary(this), true);
+        bar.addView(topTitle(id == null ? Lang.t(372) : Lang.t(380)));
+        TextView save = Ui.text(this, Lang.t(94), 15, Ui.primary(this), true);
         save.setPadding(Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10));
         save.setOnClickListener(v -> save());
         bar.addView(save);
@@ -165,17 +166,17 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
 
         // scan / paste
         LinearLayout scanRow = Ui.row(this);
-        TextView pasteBtn = Ui.ghostButton(this, "粘贴链接");
+        TextView pasteBtn = Ui.ghostButton(this, Lang.t(381));
         pasteBtn.setLayoutParams(Ui.lp(0, Ui.dp(this, 46), 1f));
         pasteBtn.setOnClickListener(v -> pasteFromClipboard());
         scanRow.addView(pasteBtn);
-        TextView camBtn = Ui.ghostButton(this, "扫码添加");
+        TextView camBtn = Ui.ghostButton(this, Lang.t(248));
         LinearLayout.LayoutParams clp = Ui.lp(0, Ui.dp(this, 46), 1f);
         clp.leftMargin = Ui.dp(this, 10);
         camBtn.setLayoutParams(clp);
         camBtn.setOnClickListener(v -> scanWithCamera());
         scanRow.addView(camBtn);
-        TextView scanBtn = Ui.ghostButton(this, "从图片识别");
+        TextView scanBtn = Ui.ghostButton(this, Lang.t(133));
         LinearLayout.LayoutParams slp = Ui.lp(0, Ui.dp(this, 46), 1f);
         slp.leftMargin = Ui.dp(this, 10);
         scanBtn.setLayoutParams(slp);
@@ -183,7 +184,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         scanRow.addView(scanBtn);
         form.addView(scanRow);
         form.addView(Ui.space(this, 6));
-        TextView scanHint = Ui.caption(this, "支持 Google Authenticator / Aegis 标准二维码；可从相册截图或直接拍照识别。");
+        TextView scanHint = Ui.caption(this, Lang.t(382));
         form.addView(scanHint);
 
         AccountEntry otpOwner = id == null ? null : app.getSession().vaultDoc().accountForOtp(id);
@@ -191,10 +192,10 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
             LinearLayout linked = Ui.row(this);
             linked.setBackground(Ui.stroked(this, Ui.surface(this), Ui.divider(this), 12, 1));
             linked.setPadding(Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10));
-            TextView lt = Ui.text(this, "来自密码库 · " + otpOwner.displayTitle(), 13, Ui.primary(this), true);
+            TextView lt = Ui.text(this, Lang.t(322) + otpOwner.displayTitle(), 13, Ui.primary(this), true);
             lt.setLayoutParams(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             linked.addView(lt);
-            TextView open = Ui.text(this, "打开 ›", 12, Ui.primary(this), false);
+            TextView open = Ui.text(this, Lang.t(383), 12, Ui.primary(this), false);
             open.setPadding(Ui.dp(this, 8), 0, 0, 0);
             linked.setOnClickListener(v -> {
                 Intent i = new Intent(this, AccountEditActivity.class);
@@ -211,19 +212,19 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
             form.addView(Ui.space(this, 8));
         }
 
-        form.addView(Ui.label(this, "服务名（Issuer）"));
-        issuer = Ui.input(this, "例如 GitHub / Google");
+        form.addView(Ui.label(this, Lang.t(384)));
+        issuer = Ui.input(this, Lang.t(385));
         issuer.setText(field("issuer", draft.issuer));
         form.addView(issuer);
 
-        form.addView(Ui.label(this, "账号名称"));
-        name = Ui.input(this, "例如 alice@example.com");
+        form.addView(Ui.label(this, Lang.t(386)));
+        name = Ui.input(this, Lang.t(387));
         name.setText(field("name", draft.name));
         form.addView(name);
 
-        form.addView(Ui.label(this, "密钥（Base32）"));
+        form.addView(Ui.label(this, Lang.t(388)));
         LinearLayout secretRow = Ui.row(this);
-        secret = Ui.input(this, "例如 JBSWY3DPEHPK3PXP");
+        secret = Ui.input(this, Lang.t(389));
         secret.setTypeface(Typeface.MONOSPACE);
         secret.setText(field("secret", Base32.pretty(draft.secret)));
         secret.addTextChangedListener(new SimpleTextWatcher(new OtpUpdater(this, true)));
@@ -234,7 +235,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         secretRow.addView(secretScan);
         form.addView(secretRow);
         form.addView(Ui.space(this, 6));
-        TextView pasteSecret = Ui.text(this, "从剪贴板粘贴密钥", 12, Ui.primary(this), false);
+        TextView pasteSecret = Ui.text(this, Lang.t(390), 12, Ui.primary(this), false);
         pasteSecret.setPadding(Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4));
         pasteSecret.setOnClickListener(v -> {
             android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
@@ -247,14 +248,14 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         });
         form.addView(pasteSecret);
 
-        form.addView(Ui.label(this, "分组"));
-        group = Ui.input(this, "可选，用于分类");
+        form.addView(Ui.label(this, Lang.t(101)));
+        group = Ui.input(this, Lang.t(391));
         group.setText(field("group", draft.group));
         form.addView(group);
 
-        form.addView(Ui.label(this, "备注"));
+        form.addView(Ui.label(this, Lang.t(103)));
         LinearLayout noteRow = Ui.row(this);
-        note = Ui.multiline(this, "可选");
+        note = Ui.multiline(this, Lang.t(392));
         note.setText(field("note", draft.note));
         note.setLayoutParams(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         noteRow.addView(note);
@@ -263,24 +264,24 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         noteRow.addView(noteScan);
         form.addView(noteRow);
 
-        form.addView(Ui.label(this, "高级参数"));
+        form.addView(Ui.label(this, Lang.t(393)));
         LinearLayout advanced = Ui.row(this);
-        algoView = chip("算法 " + algorithm, () -> {
+        algoView = chip(Lang.t(150) + algorithm, () -> {
             String[] opts = {"SHA1", "SHA256", "SHA512"};
-            String[] labels = {"SHA1（默认）", "SHA256", "SHA512"};
-            Dialogs.sheet(this, "选择算法", labels, -1, idx -> {
+            String[] labels = {Lang.t(148), "SHA256", "SHA512"};
+            Dialogs.sheet(this, Lang.t(149), labels, -1, idx -> {
                 algorithm = opts[Integer.parseInt(idx)];
-                algoView.setText("算法 " + algorithm);
+                algoView.setText(Lang.t(150) + algorithm);
                 updatePreview();
             });
         });
         advanced.addView(algoView);
-        periodView = chip("周期 " + period + "s", () -> {
-            String[] labels = {"30 秒（默认）", "60 秒", "15 秒"};
+        periodView = chip(Lang.t(156) + period + "s", () -> {
+            String[] labels = {Lang.t(152), Lang.t(153), Lang.t(154)};
             int[] vals = {30, 60, 15};
-            Dialogs.sheet(this, "刷新周期", labels, -1, idx -> {
+            Dialogs.sheet(this, Lang.t(155), labels, -1, idx -> {
                 period = vals[Integer.parseInt(idx)];
-                periodView.setText("周期 " + period + "s");
+                periodView.setText(Lang.t(156) + period + "s");
                 updatePreview();
             });
         });
@@ -288,12 +289,12 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         plp.leftMargin = Ui.dp(this, 8);
         periodView.setLayoutParams(plp);
         advanced.addView(periodView);
-        digitsView = chip("位数 " + digits, () -> {
-            String[] labels = {"6 位（默认）", "8 位"};
+        digitsView = chip(Lang.t(161) + digits, () -> {
+            String[] labels = {Lang.t(158), Lang.t(159)};
             int[] vals = {6, 8};
-            Dialogs.sheet(this, "验证码位数", labels, -1, idx -> {
+            Dialogs.sheet(this, Lang.t(160), labels, -1, idx -> {
                 digits = vals[Integer.parseInt(idx)];
-                digitsView.setText("位数 " + digits);
+                digitsView.setText(Lang.t(161) + digits);
                 updatePreview();
             });
         });
@@ -303,7 +304,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         advanced.addView(digitsView);
         form.addView(advanced);
 
-        form.addView(Ui.label(this, "预览"));
+        form.addView(Ui.label(this, Lang.t(394)));
         preview = Ui.text(this, "------", 28, Ui.primary(this), true);
         preview.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
         preview.setLetterSpacing(0.12f);
@@ -314,17 +315,17 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
 
         // ---------- recovery key ----------
         form.addView(Ui.space(this, 12));
-        TextView recoveryTitle = Ui.text(this, "恢复密钥 / 备用码", 16, Ui.text(this), true);
+        TextView recoveryTitle = Ui.text(this, Lang.t(395), 16, Ui.text(this), true);
         form.addView(recoveryTitle);
         TextView recoveryHint = Ui.caption(this,
-                "很多服务在开启二次验证时会给出恢复码或恢复密钥。把它们保存在这里——即使设备丢失也能找回账号。内容与照片都会随保险库加密。");
+                Lang.t(396));
         recoveryHint.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 6));
         form.addView(recoveryHint);
 
         codeCount = Ui.caption(this, "");
         form.addView(codeCount);
         LinearLayout codesRow = Ui.row(this);
-        recoveryCodesInput = Ui.multiline(this, "一行一个备用码，例如 1234-5678 / 9AB3-CD21");
+        recoveryCodesInput = Ui.multiline(this, Lang.t(397));
         recoveryCodesInput.setText(field("recoveryCodes", draft.recoveryCodesText()));
         recoveryCodesInput.setMinLines(4);
         recoveryCodesInput.setMinHeight(Ui.dp(this, 96));
@@ -339,17 +340,17 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         form.addView(codesRow);
         recoveryCodesInput.addTextChangedListener(new SimpleTextWatcher(new OtpUpdater(this, false)));
 
-        form.addView(Ui.label(this, "恢复说明"));
-        recoveryNote = Ui.input(this, "例如 纸质备份存放在保险箱");
+        form.addView(Ui.label(this, Lang.t(365)));
+        recoveryNote = Ui.input(this, Lang.t(398));
         recoveryNote.setText(field("recoveryNote", draft.recoveryNote));
         form.addView(recoveryNote);
 
-        form.addView(Ui.label(this, "恢复密钥照片（可拍照保存）"));
+        form.addView(Ui.label(this, Lang.t(399)));
         LinearLayout photoRow = Ui.row(this);
-        TextView shot = Ui.ghostButton(this, "拍照成扫描件");
+        TextView shot = Ui.ghostButton(this, Lang.t(400));
         shot.setLayoutParams(Ui.lp(0, Ui.dp(this, 44), 1f));
-        shot.setOnClickListener(v -> Dialogs.sheet(this, "恢复密钥照片", new String[]{
-                "拍照并生成扫描件（推荐）", "直接保存原图", "从相册选择原图", "相册照片转扫描件"}, -1, idx -> {
+        shot.setOnClickListener(v -> Dialogs.sheet(this, Lang.t(401), new String[]{
+                Lang.t(402), Lang.t(403), Lang.t(404), Lang.t(114)}, -1, idx -> {
             int i = Integer.parseInt(idx);
             if (i == 0) startActivityForResult(new Intent(this, CameraActivity.class), REQ_RECOVERY_SCAN_CAPTURE);
             else if (i == 1) takeRecoveryPhoto();
@@ -357,7 +358,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
             else scanFromGallery();
         }));
         photoRow.addView(shot);
-        TextView gallery = Ui.ghostButton(this, "原图直存");
+        TextView gallery = Ui.ghostButton(this, Lang.t(405));
         LinearLayout.LayoutParams glp = Ui.lp(0, Ui.dp(this, 44), 1f);
         glp.leftMargin = Ui.dp(this, 10);
         gallery.setLayoutParams(glp);
@@ -370,7 +371,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         rebuildRecoveryPhotos();
 
         form.addView(Ui.space(this, 20));
-        TextView saveBtn = Ui.primaryButton(this, "保存验证器");
+        TextView saveBtn = Ui.primaryButton(this, Lang.t(406));
         saveBtn.setOnClickListener(v -> save());
         form.addView(saveBtn);
 
@@ -394,7 +395,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         if (codeCount == null) return;
         int n = recoveryCodesInput.getText().toString().split("\\r?\\n").length;
         if (recoveryCodesInput.getText().toString().trim().isEmpty()) n = 0;
-        codeCount.setText(n == 0 ? "尚未添加备用码" : "已保存 " + n + " 个备用码");
+        codeCount.setText(n == 0 ? Lang.t(407) : Lang.t(126) + n + Lang.t(408));
         codeCount.setTextColor(n == 0 ? Ui.text2(this) : Ui.success(this));
     }
 
@@ -404,7 +405,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         List<String> all = new ArrayList<>(draft.recoveryImages);
         all.addAll(stagedImages);
         if (all.isEmpty()) {
-            recoveryPhotos.addView(Ui.caption(this, "建议拍下打印出来的恢复码纸面，作为离线备份。"));
+            recoveryPhotos.addView(Ui.caption(this, Lang.t(409)));
             return;
         }
         for (String name : all) recoveryPhotos.addView(photoRowView(name));
@@ -422,7 +423,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         iv.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 68), Ui.dp(this, 68)));
         iv.setOnClickListener(v -> previewPhoto(name));
         row.addView(iv);
-        TextView label = Ui.text(this, "恢复密钥照片", 13, Ui.text2(this), false);
+        TextView label = Ui.text(this, Lang.t(401), 13, Ui.text2(this), false);
         label.setLayoutParams(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         label.setPadding(Ui.dp(this, 12), 0, 0, 0);
         row.addView(label);
@@ -441,7 +442,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
 
     private void previewPhoto(String name) {
         Bitmap bmp = app.attachments().load(name, app.getSession().password());
-        if (bmp == null) { toast("无法解密照片"); return; }
+        if (bmp == null) { toast(Lang.t(188)); return; }
         ImageView iv = new ImageView(this);
         iv.setImageBitmap(bmp);
         iv.setAdjustViewBounds(true);
@@ -450,7 +451,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         int p = Ui.dp(this, 12);
         wrap.setPadding(p, p, p, p);
         wrap.addView(iv, Ui.matchWrap());
-        TextView close = Ui.ghostButton(this, "关闭");
+        TextView close = Ui.ghostButton(this, Lang.t(189));
         close.setOnClickListener(v -> { if (previewDialog != null) previewDialog.dismiss(); });
         wrap.addView(close);
         previewDialog = sheetDialog(wrap);
@@ -495,7 +496,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
             rebuildRecoveryPhotos();
             toast(why);
         } catch (Exception e) {
-            toast("保存照片失败: " + e.getMessage());
+            toast(Lang.t(201) + e.getMessage());
         }
     }
 
@@ -514,7 +515,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
 
     /** QR button next to the secret field: same camera / picture flow as the account form. */
     private void showSecretQrSheet() {
-        Dialogs.sheet(this, "扫码填入", new String[]{"扫码", "从图片识别"}, -1, idx -> {
+        Dialogs.sheet(this, Lang.t(190), new String[]{Lang.t(132), Lang.t(133)}, -1, idx -> {
             int i = Integer.parseInt(idx);
             if (i == 0) scanSecretCamera();
             else scanSecretImage();
@@ -539,12 +540,12 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         if (text == null) return;
         if (maybeImportUri(text)) return;
         secret.setText(Base32.pretty(text));
-        toast("已填入");
+        toast(Lang.t(191));
     }
 
     /** QR button next to the note field: same camera / picture flow as the secret field. */
     private void showNoteQrSheet() {
-        Dialogs.sheet(this, "扫码填入", new String[]{"扫码", "从图片识别"}, -1, idx -> {
+        Dialogs.sheet(this, Lang.t(190), new String[]{Lang.t(132), Lang.t(133)}, -1, idx -> {
             int i = Integer.parseInt(idx);
             if (i == 0) scanNoteCamera();
             else scanNoteImage();
@@ -571,12 +572,12 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         String v = cur.isEmpty() ? text : cur + "\n" + text;
         note.setText(v);
         note.setSelection(v.length());
-        toast("已填入");
+        toast(Lang.t(191));
     }
 
     /** QR button next to the backup-codes field: same camera / picture flow as the secret field. */
     private void showCodesQrSheet() {
-        Dialogs.sheet(this, "扫码填入", new String[]{"扫码", "从图片识别"}, -1, idx -> {
+        Dialogs.sheet(this, Lang.t(190), new String[]{Lang.t(132), Lang.t(133)}, -1, idx -> {
             int i = Integer.parseInt(idx);
             if (i == 0) scanCodesCamera();
             else scanCodesImage();
@@ -602,7 +603,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         recoveryCodesInput.setText(text);
         recoveryCodesInput.setSelection(text.length());
         updateCodeCount();
-        toast("已填入");
+        toast(Lang.t(191));
     }
 
     /** Read a JPEG from a camera/scan result: temp-file path first (see JpegPass),
@@ -643,7 +644,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
                 byte[] jpeg = readJpegResult(data);
                 if (jpeg == null) return;
                 Bitmap bmp = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length);
-                if (bmp == null) { toast("拍照失败"); return; }
+                if (bmp == null) { toast(Lang.t(192)); return; }
                 String name = app.attachments().saveBitmap(bmp, app.getSession().password(), "recovery");
                 stagedImages.add(name);
                 rebuildRecoveryPhotos();
@@ -662,58 +663,58 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
                 byte[] jpeg = readJpegResult(data);
                 if (jpeg == null) return;
                 Bitmap bmp = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length);
-                if (bmp != null) saveRecoveryBitmap(bmp, "已保存扫描件");
+                if (bmp != null) saveRecoveryBitmap(bmp, Lang.t(194));
             } else if (req == REQ_GALLERY && data.getData() != null) {
                 String name = app.attachments().saveFromUri(data.getData(), app.getSession().password(), "recovery");
                 stagedImages.add(name);
                 rebuildRecoveryPhotos();
             } else if (req == REQ_OTP_CAMERA) {
                 String qr = data.getStringExtra("qr");
-                if (qr == null) { toast("没有识别到二维码，可换个角度再拍或从图片识别"); return; }
-                if (!maybeImportUri(qr)) toast("识别成功，但不是 otpauth 链接：" + qr);
+                if (qr == null) { toast(Lang.t(195)); return; }
+                if (!maybeImportUri(qr)) toast(Lang.t(410) + qr);
             } else if (req == REQ_SCAN_IMAGE && data.getData() != null) {
-                toast("正在识别图片…");
+                toast(Lang.t(196));
                 QrImages.decodeQrAsync(this, data.getData(),
                         new android.os.Handler(android.os.Looper.getMainLooper()), text -> {
-                    if (text == null) { toast("没有识别到二维码，可换个更清晰的截图"); return; }
-                    if (!maybeImportUri(text)) toast("识别成功，但不是 otpauth 链接：" + text);
+                    if (text == null) { toast(Lang.t(197)); return; }
+                    if (!maybeImportUri(text)) toast(Lang.t(410) + text);
                         });
             } else if (req == REQ_SECRET_QR_CAMERA) {
                 String qr = data.getStringExtra("qr");
-                if (qr == null) { toast("没有识别到二维码，可换个角度再拍或从图片识别"); return; }
+                if (qr == null) { toast(Lang.t(195)); return; }
                 fillSecretFromQr(qr);
             } else if (req == REQ_SECRET_QR_IMAGE && data.getData() != null) {
-                toast("正在识别图片…");
+                toast(Lang.t(196));
                 QrImages.decodeQrAsync(this, data.getData(),
                         new android.os.Handler(android.os.Looper.getMainLooper()), text -> {
-                    if (text == null) { toast("没有识别到二维码，可换个更清晰的截图"); return; }
+                    if (text == null) { toast(Lang.t(197)); return; }
                     fillSecretFromQr(text);
                         });
             } else if (req == REQ_NOTE_QR_CAMERA) {
                 String qr = data.getStringExtra("qr");
-                if (qr == null) { toast("没有识别到二维码，可换个角度再拍或从图片识别"); return; }
+                if (qr == null) { toast(Lang.t(195)); return; }
                 fillNoteFromQr(qr);
             } else if (req == REQ_NOTE_QR_IMAGE && data.getData() != null) {
-                toast("正在识别图片…");
+                toast(Lang.t(196));
                 QrImages.decodeQrAsync(this, data.getData(),
                         new android.os.Handler(android.os.Looper.getMainLooper()), text -> {
-                    if (text == null) { toast("没有识别到二维码，可换个更清晰的截图"); return; }
+                    if (text == null) { toast(Lang.t(197)); return; }
                     fillNoteFromQr(text);
                         });
             } else if (req == REQ_CODES_QR_CAMERA) {
                 String qr = data.getStringExtra("qr");
-                if (qr == null) { toast("没有识别到二维码，可换个角度再拍或从图片识别"); return; }
+                if (qr == null) { toast(Lang.t(195)); return; }
                 fillCodesFromQr(qr);
             } else if (req == REQ_CODES_QR_IMAGE && data.getData() != null) {
-                toast("正在识别图片…");
+                toast(Lang.t(196));
                 QrImages.decodeQrAsync(this, data.getData(),
                         new android.os.Handler(android.os.Looper.getMainLooper()), text -> {
-                    if (text == null) { toast("没有识别到二维码，可换个更清晰的截图"); return; }
+                    if (text == null) { toast(Lang.t(197)); return; }
                     fillCodesFromQr(text);
                         });
             }
         } catch (Exception e) {
-            toast("处理失败: " + e.getMessage());
+            toast(Lang.t(411) + e.getMessage());
         }
     }
 
@@ -721,18 +722,18 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         OtpEntry e = Totp.fromUri(text);
         if (e == null) return false;
         applyParsed(e);
-        toast("已识别：" + e.displayTitle());
+        toast(Lang.t(412) + e.displayTitle());
         return true;
     }
 
     private void pasteFromClipboard() {
         android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-        if (cm == null || !cm.hasPrimaryClip() || cm.getPrimaryClip() == null) { toast("剪贴板为空"); return; }
+        if (cm == null || !cm.hasPrimaryClip() || cm.getPrimaryClip() == null) { toast(Lang.t(413)); return; }
         String t = String.valueOf(cm.getPrimaryClip().getItemAt(0).coerceToText(this)).trim();
         OtpEntry e = Totp.fromUri(t);
-        if (e == null) { toast("剪贴板里不是 otpauth 链接"); return; }
+        if (e == null) { toast(Lang.t(414)); return; }
         applyParsed(e);
-        toast("已导入：" + e.displayTitle());
+        toast(Lang.t(415) + e.displayTitle());
     }
 
     private void applyParsed(OtpEntry e) {
@@ -743,9 +744,9 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         issuer.setText(e.issuer);
         name.setText(e.name);
         secret.setText(Base32.pretty(e.secret));
-        if (algoView != null) algoView.setText("算法 " + algorithm);
-        if (periodView != null) periodView.setText("周期 " + period + "s");
-        if (digitsView != null) digitsView.setText("位数 " + digits);
+        if (algoView != null) algoView.setText(Lang.t(150) + algorithm);
+        if (periodView != null) periodView.setText(Lang.t(156) + period + "s");
+        if (digitsView != null) digitsView.setText(Lang.t(161) + digits);
         updatePreview();
     }
 
@@ -792,10 +793,10 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         Ui.hideKeyboard(this);
         OtpEntry e = collect();
         if (!Base32.looksValid(e.secret)) {
-            toast("密钥不是有效的 Base32，请检查");
+            toast(Lang.t(416));
             return;
         }
-        if (e.name.isEmpty() && e.issuer.isEmpty()) e.name = "验证器";
+        if (e.name.isEmpty() && e.issuer.isEmpty()) e.name = Lang.t(417);
         if (id == null) {
             app.getSession().vaultDoc().otpEntries.add(e);
         } else {
@@ -803,7 +804,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
             if (live == null) {
                 draftClosed = true;
                 app.drafts().clearAll();
-                toast("验证器已不存在");
+                toast(Lang.t(379));
                 finish();
                 return;
             }
@@ -815,7 +816,7 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         try {
             app.store.save(app.getSession().password(), app.getSession().vaultDoc());
         } catch (Exception ex) {
-            toast("保存失败: " + ex.getMessage());
+            toast(Lang.t(221) + ex.getMessage());
             return;
         }
         // Only now is it safe to unlink photos the user removed.
@@ -828,13 +829,13 @@ public class OtpEditActivity extends BaseActivity implements DraftStash.Source {
         app.requestReSync(4000);
         draftClosed = true;
         app.drafts().clearAll();
-        toast("验证器已保存");
+        toast(Lang.t(418));
         finish();
     }
 
     @Override public void onBackPressed() {
         if (id == null && !secret.getText().toString().trim().isEmpty()) {
-            Dialogs.confirm(this, "放弃修改？", "尚未保存的验证器将会丢失。", "放弃", true, () -> {
+            Dialogs.confirm(this, Lang.t(230), Lang.t(419), Lang.t(232), true, () -> {
                 draftClosed = true;
                 app.drafts().clearAll();
                 finish();

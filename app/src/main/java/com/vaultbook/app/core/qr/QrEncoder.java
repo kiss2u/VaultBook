@@ -1,5 +1,7 @@
 package com.vaultbook.app.core.qr;
 
+import com.vaultbook.app.core.Lang;
+
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
@@ -53,7 +55,7 @@ public final class QrEncoder {
             int needBits = 4 + (v <= 9 ? 8 : 16) + bytes * 8;
             if (needBits <= dataCw * 8) return v;
         }
-        throw new IllegalArgumentException("内容太长，无法生成二维码");
+        throw new IllegalArgumentException(Lang.t(25));
     }
 
     static int[] makeCodewords(byte[] data, int version, int ecl) {

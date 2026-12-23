@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.content.Intent;
+import com.vaultbook.app.core.Lang;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -39,10 +40,10 @@ public class SyncActivity extends BaseActivity {
         TextView back = Ui.iconButton(this, R.drawable.ic_back);
         back.setOnClickListener(v -> { saveConfig(); finish(); });
         bar.addView(back);
-        bar.addView(topTitle("WebDAV 同步"));
-        TextView save = Ui.text(this, "保存", 15, Ui.primary(this), true);
+        bar.addView(topTitle(Lang.t(375)));
+        TextView save = Ui.text(this, Lang.t(94), 15, Ui.primary(this), true);
         save.setPadding(Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10));
-        save.setOnClickListener(v -> { saveConfig(); toast("已保存"); });
+        save.setOnClickListener(v -> { saveConfig(); toast(Lang.t(222)); });
         bar.addView(save);
         page.addView(bar);
 
@@ -53,43 +54,43 @@ public class SyncActivity extends BaseActivity {
         state.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 10));
         form.addView(state);
 
-        form.addView(Ui.label(this, "服务器地址"));
+        form.addView(Ui.label(this, Lang.t(502)));
         url = Ui.input(this, "https://dav.example.com/remote.php/dav/files/me");
         url.setText(c.url);
         url.setSingleLine(true);
         form.addView(url);
-        form.addView(Ui.caption(this, "支持 Nextcloud、Synology、坚果云、WebDAV 网盘等。地址一般是目录，不含文件名。"));
+        form.addView(Ui.caption(this, Lang.t(503)));
 
-        form.addView(Ui.label(this, "用户名"));
-        user = Ui.input(this, "WebDAV 用户名");
+        form.addView(Ui.label(this, Lang.t(333)));
+        user = Ui.input(this, Lang.t(504));
         user.setText(c.username);
         form.addView(user);
 
-        form.addView(Ui.label(this, "密码 / 应用专用密码"));
-        pass = Ui.input(this, "WebDAV 密码");
+        form.addView(Ui.label(this, Lang.t(505)));
+        pass = Ui.input(this, Lang.t(506));
         pass.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
         pass.setText(c.password);
         form.addView(pass);
 
-        form.addView(Ui.label(this, "远程路径"));
+        form.addView(Ui.label(this, Lang.t(507)));
         path = Ui.input(this, "vaultbook/vault.vbf");
         path.setText(c.remotePath);
         form.addView(path);
-        form.addView(Ui.caption(this, "相对上面的地址。目录不存在会自动创建。文件始终是加密的（.vbf）。"));
+        form.addView(Ui.caption(this, Lang.t(508)));
 
         form.addView(Ui.space(this, 14));
-        syncOnOpen = toggle("打开应用时自动同步", c.syncOnOpen);
+        syncOnOpen = toggle(Lang.t(509), c.syncOnOpen);
         form.addView(syncOnOpen);
-        wifiOnly = toggle("仅 Wi-Fi 下同步", c.wifiOnly);
+        wifiOnly = toggle(Lang.t(510), c.wifiOnly);
         form.addView(wifiOnly);
 
         form.addView(Ui.space(this, 14));
         LinearLayout actions = Ui.row(this);
-        TextView test = Ui.ghostButton(this, "测试连接");
+        TextView test = Ui.ghostButton(this, Lang.t(511));
         test.setLayoutParams(Ui.lp(0, Ui.dp(this, 50), 1f));
         test.setOnClickListener(v -> testConnection());
         actions.addView(test);
-        TextView now = Ui.primaryButton(this, "立即同步");
+        TextView now = Ui.primaryButton(this, Lang.t(512));
         LinearLayout.LayoutParams lp = Ui.lp(0, Ui.dp(this, 50), 1f);
         lp.leftMargin = Ui.dp(this, 10);
         now.setLayoutParams(lp);
@@ -98,16 +99,16 @@ public class SyncActivity extends BaseActivity {
         form.addView(actions);
 
         form.addView(Ui.space(this, 8));
-        TextView force = Ui.text(this, "强制把本机覆盖到云端", 13, Ui.danger(this), false);
+        TextView force = Ui.text(this, Lang.t(513), 13, Ui.danger(this), false);
         force.setGravity(android.view.Gravity.CENTER);
         force.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 12));
-        force.setOnClickListener(v -> Dialogs.confirm(this, "覆盖云端",
-                "会用本机数据完全覆盖云端文件。通常只在云端数据损坏时使用。", "覆盖上传", true,
+        force.setOnClickListener(v -> Dialogs.confirm(this, Lang.t(514),
+                Lang.t(515), Lang.t(516), true,
                 () -> syncNow(true)));
         form.addView(force);
 
         form.addView(Ui.space(this, 20));
-        form.addView(Ui.caption(this, "同步采用“按更新时间合并 + 删除墓碑”策略：两端新增的内容都会保留，同一项冲突时以最近修改的为准。"));
+        form.addView(Ui.caption(this, Lang.t(517)));
 
         page.addView(Ui.scroll(this, form));
         setBody(page);
@@ -125,16 +126,16 @@ public class SyncActivity extends BaseActivity {
 
     private String statusText() {
         WebDavConfig c = app.getSession().vaultDoc().webdav;
-        if (!c.configured()) return "尚未配置 WebDAV。填写下面的信息后即可同步。";
-        String when = c.lastSyncAt == 0 ? "尚未同步" : "上次同步：" + UiFormat.when(c.lastSyncAt);
-        return when + " · 附件照片不会同步到云端";
+        if (!c.configured()) return Lang.t(518);
+        String when = c.lastSyncAt == 0 ? Lang.t(519) : Lang.t(520) + UiFormat.when(c.lastSyncAt);
+        return when + Lang.t(521);
     }
 
     private boolean collect() {
         WebDavConfig c = app.getSession().vaultDoc().webdav;
         String u = url.getText().toString().trim();
         if (!u.isEmpty() && !(u.startsWith("http://") || u.startsWith("https://"))) {
-            toast("地址需要以 http:// 或 https:// 开头");
+            toast(Lang.t(62));
             return false;
         }
         c.url = u;
@@ -160,7 +161,7 @@ public class SyncActivity extends BaseActivity {
             app.store.save(app.getSession().password(), app.getSession().vaultDoc());
             return true;
         } catch (Exception e) {
-            toast("保存失败: " + e.getMessage());
+            toast(Lang.t(221) + e.getMessage());
             return false;
         }
     }
@@ -168,50 +169,50 @@ public class SyncActivity extends BaseActivity {
     private void testConnection() {
         if (!persistConfig()) return;
         final WebDavConfig cfg = app.getSession().vaultDoc().webdav;
-        if (!cfg.configured()) { toast("请先填写地址"); return; }
-        android.app.AlertDialog d = Dialogs.progress(this, "正在连接…");
+        if (!cfg.configured()) { toast(Lang.t(522)); return; }
+        android.app.AlertDialog d = Dialogs.progress(this, Lang.t(523));
         new Thread(() -> {
             String msg;
             boolean ok = false;
             try {
                 WebDavClient client = new WebDavClient(cfg, 15000);
                 WebDavClient.Response r = client.headFile();
-                if (r.ok()) { ok = true; msg = "连接成功，云端已有保险库文件"; }
-                else if (r.missing()) { ok = true; msg = "连接成功，云端还没有文件（首次同步会创建）"; }
-                else if (r.status == 401) msg = "认证失败：用户名或密码错误";
-                else if (r.status == 403) msg = "无权限：请检查账号或目录权限";
-                else msg = "服务器返回 " + r.statusLine + SyncService.hint(r.status);
+                if (r.ok()) { ok = true; msg = Lang.t(524); }
+                else if (r.missing()) { ok = true; msg = Lang.t(525); }
+                else if (r.status == 401) msg = Lang.t(526);
+                else if (r.status == 403) msg = Lang.t(527);
+                else msg = Lang.t(528) + r.statusLine + SyncService.hint(r.status);
             } catch (javax.net.ssl.SSLException e) {
-                msg = "TLS 证书校验失败：" + e.getMessage();
+                msg = Lang.t(46) + e.getMessage();
             } catch (java.net.UnknownHostException e) {
-                msg = "无法解析服务器地址";
+                msg = Lang.t(529);
             } catch (java.net.ConnectException e) {
-                msg = "连接被拒绝：检查地址与端口";
+                msg = Lang.t(530);
             } catch (Exception e) {
-                msg = "连接失败：" + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+                msg = Lang.t(531) + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
             }
             final String m = msg;
             final boolean good = ok;
             runOnUiThread(() -> {
                 d.dismiss();
-                Dialogs.info(this, good ? "连接成功" : "连接失败", m);
+                Dialogs.info(this, good ? Lang.t(532) : Lang.t(533), m);
             });
         }, "dav-test").start();
     }
 
     private void syncNow(boolean force) {
         if (!persistConfig()) return;
-        android.app.AlertDialog d = Dialogs.progress(this, force ? "正在覆盖云端…" : "正在同步…");
+        android.app.AlertDialog d = Dialogs.progress(this, force ? Lang.t(534) : Lang.t(535));
         new Thread(() -> {
             SyncService.SyncResult r = app.sync.runOnce(app.getSession(), force);
             runOnUiThread(() -> {
                 d.dismiss();
                 state.setText(statusText());
                 if (r.ok) {
-                    Dialogs.info(this, "同步完成", r.message);
+                    Dialogs.info(this, Lang.t(536), r.message);
                     renderIfMain();
                 } else {
-                    Dialogs.info(this, "同步未完成", r.message);
+                    Dialogs.info(this, Lang.t(537), r.message);
                 }
             });
         }, "dav-sync").start();

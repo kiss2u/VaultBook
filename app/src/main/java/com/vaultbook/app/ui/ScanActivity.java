@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.content.Intent;
+import com.vaultbook.app.core.Lang;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -62,7 +63,7 @@ public class ScanActivity extends BaseActivity {
                 }
             }
         } catch (Throwable ignored) { }
-        if (source == null) { toast("无法读取照片"); finish(); return; }
+        if (source == null) { toast(Lang.t(420)); finish(); return; }
         source = limit(source, 1600);
         screenDecision = ScanFx.detectScreen(pixels(source), source.getWidth(), source.getHeight());
         build();
@@ -76,8 +77,8 @@ public class ScanActivity extends BaseActivity {
         TextView back = Ui.iconButton(this, R.drawable.ic_back);
         back.setOnClickListener(v -> finish());
         bar.addView(back);
-        bar.addView(topTitle("扫描增强"));
-        TextView done = Ui.text(this, "完成", 15, Ui.primary(this), true);
+        bar.addView(topTitle(Lang.t(421)));
+        TextView done = Ui.text(this, Lang.t(422), 15, Ui.primary(this), true);
         done.setPadding(Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10));
         done.setOnClickListener(v -> saveScan());
         bar.addView(done);
@@ -100,17 +101,17 @@ public class ScanActivity extends BaseActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         page.addView(frame);
 
-        status = Ui.caption(this, "处理中…");
+        status = Ui.caption(this, Lang.t(423));
         status.setGravity(Gravity.CENTER);
         status.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 2));
         page.addView(status);
 
         LinearLayout controls = Ui.row(this);
         controls.setPadding(Ui.dp(this, 16), Ui.dp(this, 6), Ui.dp(this, 16), Ui.dp(this, 6));
-        TextView autoChip = chip(autoCrop ? "自动裁切 开" : "自动裁切 关", () -> { });
+        TextView autoChip = chip(autoCrop ? Lang.t(424) : Lang.t(425), () -> { });
         autoChip.setOnClickListener(v -> {
             autoCrop = !autoCrop;
-            autoChip.setText(autoCrop ? "自动裁切 开" : "自动裁切 关");
+            autoChip.setText(autoCrop ? Lang.t(424) : Lang.t(425));
             cropRect = null;
             cropResetPending = true;
             process();
@@ -118,12 +119,12 @@ public class ScanActivity extends BaseActivity {
         controls.addView(autoChip);
         LinearLayout.LayoutParams m1 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(this, 36));
         m1.leftMargin = Ui.dp(this, 8);
-        controls.addView(addChip(chip(soften ? "边缘柔和 开" : "边缘柔和 关", () -> {
+        controls.addView(addChip(chip(soften ? Lang.t(426) : Lang.t(427), () -> {
             soften = !soften; process();
         }), m1));
         LinearLayout.LayoutParams m2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(this, 36));
         m2.leftMargin = Ui.dp(this, 8);
-        controls.addView(addChip(chip("旋转 90°", () -> {
+        controls.addView(addChip(chip(Lang.t(428), () -> {
             rotation += 90;
             cropRect = null;
             cropResetPending = true;
@@ -133,7 +134,7 @@ public class ScanActivity extends BaseActivity {
 
         LinearLayout contrastRow = Ui.row(this);
         contrastRow.setPadding(Ui.dp(this, 16), Ui.dp(this, 4), Ui.dp(this, 16), Ui.dp(this, 2));
-        contrastRow.addView(Ui.caption(this, "对比强度"));
+        contrastRow.addView(Ui.caption(this, Lang.t(429)));
         android.widget.SeekBar sb = new android.widget.SeekBar(this);
         sb.setMax(100);
         sb.setProgress((int) (contrast * 100));
@@ -144,11 +145,11 @@ public class ScanActivity extends BaseActivity {
 
         LinearLayout buttons = Ui.row(this);
         buttons.setPadding(Ui.dp(this, 16), Ui.dp(this, 6), Ui.dp(this, 16), Ui.dp(this, 18));
-        TextView saveOriginal = Ui.ghostButton(this, "存原图");
+        TextView saveOriginal = Ui.ghostButton(this, Lang.t(430));
         saveOriginal.setLayoutParams(Ui.lp(0, Ui.dp(this, 48), 1f));
         saveOriginal.setOnClickListener(v -> saveOriginal());
         buttons.addView(saveOriginal);
-        TextView save = Ui.primaryButton(this, "保存扫描件");
+        TextView save = Ui.primaryButton(this, Lang.t(431));
         LinearLayout.LayoutParams slp = Ui.lp(0, Ui.dp(this, 48), 1f);
         slp.leftMargin = Ui.dp(this, 10);
         save.setLayoutParams(slp);
@@ -187,7 +188,7 @@ public class ScanActivity extends BaseActivity {
             return;
         }
         busy = true;
-        status.setText("处理中…");
+        status.setText(Lang.t(423));
         final int rot = rotation;
         final float c = contrast;
         final boolean s = soften, crop = autoCrop;
@@ -211,13 +212,13 @@ public class ScanActivity extends BaseActivity {
                         cropResetPending = false;
                     }
                     if (cropUnchanged) overlay.configure(cropRect, shown, w, h);
-                    status.setText("黑白扫描 · " + out.getWidth() + " × " + out.getHeight()
-                            + (r.cropped ? " · 已裁切" : "")
-                            + (requestedCrop != null ? " · 手动裁切" : ""));
+                    status.setText(Lang.t(432) + out.getWidth() + " × " + out.getHeight()
+                            + (r.cropped ? Lang.t(433) : "")
+                            + (requestedCrop != null ? Lang.t(434) : ""));
                     if (rerunRequested) { rerunRequested = false; scheduleProcess(); }
                 });
             } catch (Throwable t) {
-                runOnUiThread(() -> { busy = false; status.setText("处理失败：" + t.getMessage()); });
+                runOnUiThread(() -> { busy = false; status.setText(Lang.t(435) + t.getMessage()); });
             }
         }, "scan-fx").start();
     }
@@ -242,14 +243,14 @@ public class ScanActivity extends BaseActivity {
     }
 
     private void saveScan() {
-        if (current == null) { toast("还在处理，请稍等"); return; }
+        if (current == null) { toast(Lang.t(436)); return; }
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         current.compress(Bitmap.CompressFormat.JPEG, 88, bos);
         returnJpeg(bos.toByteArray());
     }
 
     private void saveOriginal() {
-        if (sourceJpeg == null) { toast("没有原图"); return; }
+        if (sourceJpeg == null) { toast(Lang.t(437)); return; }
         returnJpeg(sourceJpeg);
     }
 
@@ -257,7 +258,7 @@ public class ScanActivity extends BaseActivity {
         // Temp-file path, never the bytes: a full-resolution JPEG in a result
         // Intent throws TransactionTooLargeException and the result never arrives.
         String path = JpegPass.save(getCacheDir(), jpeg);
-        if (path == null) { toast("保存失败，请重试"); return; }
+        if (path == null) { toast(Lang.t(438)); return; }
         Intent i = new Intent();
         i.putExtra("jpegPath", path);
         setResult(RESULT_OK, i);

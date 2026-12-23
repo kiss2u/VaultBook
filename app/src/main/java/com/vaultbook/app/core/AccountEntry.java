@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** A password record ("账号本子" style). */
+/** A password record (Lang.t(0) style). */
 public class AccountEntry {
     public String id = UUID.randomUUID().toString();
     public String title = "";
@@ -34,7 +34,7 @@ public class AccountEntry {
         if (title != null && !title.trim().isEmpty()) return title.trim();
         if (username != null && !username.trim().isEmpty()) return username.trim();
         if (url != null && !url.trim().isEmpty()) return url.trim();
-        return "未命名账号";
+        return Lang.t(1);
     }
 
     public String initial() {
@@ -97,7 +97,7 @@ public class AccountEntry {
         return a;
     }
 
-    /** A custom key/value row inside an account ("可以添加多个项目"). */
+    /** A custom key/value row inside an account (Lang.t(2)). */
     public static class ExtraField {
         public String label;
         public String value;

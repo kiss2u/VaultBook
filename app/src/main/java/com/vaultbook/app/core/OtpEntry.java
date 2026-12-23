@@ -71,7 +71,7 @@ public class OtpEntry {
     public String displayTitle() {
         if (name != null && !name.isEmpty()) return name;
         if (issuer != null && !issuer.isEmpty()) return issuer;
-        return "未命名验证器";
+        return Lang.t(18);
     }
 
     public String displaySubtitle() {

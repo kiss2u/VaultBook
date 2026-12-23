@@ -15,6 +15,14 @@ public final class Prefs {
         p = ctx.getSharedPreferences("vaultbook_prefs", Context.MODE_PRIVATE);
     }
 
+    public static final String LANG_SYSTEM = "system";
+    public static final String LANG_ZH = "zh";
+    public static final String LANG_EN = "en";
+    public static final String LANG_JA = "ja";
+
+    public String language() { return p.getString("language", LANG_SYSTEM); }
+    public void setLanguage(String v) { p.edit().putString("language", v).apply(); }
+
     public String theme() { return p.getString("theme", THEME_SYSTEM); }
     public void setTheme(String t) { p.edit().putString("theme", t).apply(); }
 

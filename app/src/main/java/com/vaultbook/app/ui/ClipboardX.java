@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.content.ClipData;
+import com.vaultbook.app.core.Lang;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.os.Build;
@@ -16,7 +17,7 @@ public final class ClipboardX {
         if (cm == null) return;
         cm.setPrimaryClip(ClipData.newPlainText(label, text));
         if (autoClear) {
-            Toast.makeText(c, "已复制，" + 30 + " 秒后自动清除剪贴板", Toast.LENGTH_SHORT).show();
+            Toast.makeText(c, Lang.t(264) + 30 + Lang.t(265), Toast.LENGTH_SHORT).show();
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 try {
                     if (!cm.hasPrimaryClip()) return;

@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.app.Activity;
+import com.vaultbook.app.core.Lang;
 import android.app.AlertDialog;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -33,7 +34,7 @@ public final class Dialogs {
                 .setMessage(msg)
                 .setCancelable(true)
                 .setPositiveButton(yes, (d, w) -> onYes.run())
-                .setNegativeButton("取消", null);
+                .setNegativeButton(Lang.t(164), null);
         AlertDialog d = b.show();
         paint(d, danger);
         return d;
@@ -52,7 +53,7 @@ public final class Dialogs {
     }
 
     public static void info(Activity a, String title, String msg) {
-        AlertDialog d = builder(a).setTitle(title).setMessage(msg).setPositiveButton("好", null).show();
+        AlertDialog d = builder(a).setTitle(title).setMessage(msg).setPositiveButton(Lang.t(266), null).show();
         paint(d, false);
     }
 
@@ -67,8 +68,8 @@ public final class Dialogs {
         wrap.setPadding(p, Ui.dp(a, 8), p, 0);
         wrap.addView(e);
         AlertDialog d = builder(a).setTitle(title).setView(wrap)
-                .setPositiveButton("确定", (x, w) -> cb.run(e.getText().toString()))
-                .setNegativeButton("取消", null).show();
+                .setPositiveButton(Lang.t(267), (x, w) -> cb.run(e.getText().toString()))
+                .setNegativeButton(Lang.t(164), null).show();
         d.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         paint(d, false);
     }
@@ -76,15 +77,15 @@ public final class Dialogs {
     public interface OnPassword { void run(char[] pw); }
 
     public static void askPassword(Activity a, String title, OnPassword cb) {
-        EditText e = Ui.input(a, "主密码");
+        EditText e = Ui.input(a, Lang.t(268));
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         LinearLayout wrap = Ui.column(a);
         int p = Ui.dp(a, 20);
         wrap.setPadding(p, Ui.dp(a, 8), p, 0);
         wrap.addView(e);
         AlertDialog d = builder(a).setTitle(title).setView(wrap)
-                .setPositiveButton("确定", (x, w) -> cb.run(textOf(e)))
-                .setNegativeButton("取消", null).show();
+                .setPositiveButton(Lang.t(267), (x, w) -> cb.run(textOf(e)))
+                .setNegativeButton(Lang.t(164), null).show();
         d.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         paint(d, false);
     }

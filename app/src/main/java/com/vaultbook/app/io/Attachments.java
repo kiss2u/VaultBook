@@ -1,6 +1,7 @@
 package com.vaultbook.app.io;
 
 import android.content.Context;
+import com.vaultbook.app.core.Lang;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
@@ -38,7 +39,7 @@ public final class Attachments {
 
     public String saveFromUri(Uri uri, char[] password, String kind) throws Exception {
         Bitmap bmp = decodeSampled(uri, 1600);
-        if (bmp == null) throw new IllegalArgumentException("无法读取图片");
+        if (bmp == null) throw new IllegalArgumentException(Lang.t(26));
         return saveBitmap(bmp, password, kind);
     }
 
@@ -151,7 +152,7 @@ public final class Attachments {
     }
 
     private static byte[] open(char[] password, byte[] env) throws Exception {
-        if (env.length < 36) throw new IllegalArgumentException("附件损坏");
+        if (env.length < 36) throw new IllegalArgumentException(Lang.t(27));
         byte[] salt = Arrays.copyOfRange(env, 4, 20);
         byte[] iv = Arrays.copyOfRange(env, 20, 32);
         int iterations = Crypto.readInt(env, 32);

@@ -15,6 +15,7 @@ import com.vaultbook.app.io.Prefs;
 import com.vaultbook.app.io.Store;
 import com.vaultbook.app.io.SyncService;
 import com.vaultbook.app.core.DraftStash;
+import com.vaultbook.app.core.Lang;
 import com.vaultbook.app.ui.AppLifecycleCallbacks;
 import com.vaultbook.app.ui.Session;
 
@@ -46,6 +47,7 @@ public class App extends Application {
         super.onCreate();
         instance = this;
         prefs = new Prefs(this);
+        Lang.init(prefs.language(), java.util.Locale.getDefault().getLanguage());
         store = new Store(this);
         sync = new SyncService(this);
         session.attach(this);

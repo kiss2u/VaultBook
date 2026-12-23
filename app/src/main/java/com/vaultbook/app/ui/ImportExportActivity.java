@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.content.Intent;
+import com.vaultbook.app.core.Lang;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
@@ -50,35 +51,35 @@ public class ImportExportActivity extends BaseActivity {
         TextView back = Ui.iconButton(this, R.drawable.ic_back);
         back.setOnClickListener(v -> finish());
         bar.addView(back);
-        bar.addView(topTitle("导入 / 导出"));
+        bar.addView(topTitle(Lang.t(269)));
         page.addView(bar);
 
         LinearLayout body = Ui.column(this);
         body.setPadding(Ui.dp(this, 20), 0, Ui.dp(this, 20), Ui.dp(this, 36));
 
         VaultDoc doc = app.getSession().vaultDoc();
-        stats = Ui.text(this, doc.accountCount() + " 个账号 · " + doc.otpCount() + " 个验证器 · "
-                + app.attachments().listNames().size() + " 张照片（"
+        stats = Ui.text(this, doc.accountCount() + Lang.t(270) + doc.otpCount() + Lang.t(271)
+                + app.attachments().listNames().size() + Lang.t(272)
                 + UiFormat.bytes(app.attachments().totalBytes()) + "）", 13, Ui.text2(this), false);
         stats.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 14));
         body.addView(stats);
 
-        body.addView(section("导出"));
-        body.addView(action("导出加密保险库（.vbf）", "仅数据，用主密码加密。体积小，适合日常备份。",
+        body.addView(section(Lang.t(273)));
+        body.addView(action(Lang.t(274), Lang.t(275),
                 v -> exportVault()));
-        body.addView(action("导出完整加密包（.vbz）", "数据 + 全部照片，照片仍是加密的。适合换机。",
+        body.addView(action(Lang.t(276), Lang.t(277),
                 v -> exportBundle()));
-        body.addView(action("导出 otpauth 链接（.txt）", "明文！可导入 Aegis 等其他验证器，请勿留存。",
+        body.addView(action(Lang.t(278), Lang.t(279),
                 v -> exportUris()));
-        body.addView(Ui.caption(this, "导出的文件都应像密码一样保管。明文 otpauth 文件包含验证器密钥。"));
+        body.addView(Ui.caption(this, Lang.t(280)));
 
-        body.addView(section("导入 / 恢复"));
-        body.addView(action("从加密文件导入并合并", "支持 .vbf 加密保险库与 .vbz 完整包；同一条目以较新者为准。",
+        body.addView(section(Lang.t(281)));
+        body.addView(action(Lang.t(282), Lang.t(283),
                 v -> startActivityForResult(intentOpen("application/octet-stream"), REQ_IMPORT_FILE)));
-        body.addView(Ui.caption(this, "导入需要该文件加密时使用的主密码。删除标记也会一并合并。"));
+        body.addView(Ui.caption(this, Lang.t(284)));
 
-        body.addView(section("验证器二维码"));
-        body.addView(Ui.caption(this, "选择一个验证器，显示或保存它的 otpauth 二维码（迁移到新设备用）。"));
+        body.addView(section(Lang.t(285)));
+        body.addView(Ui.caption(this, Lang.t(286)));
         otpPicker = Ui.column(this);
         body.addView(otpPicker);
         rebuildPicker();
@@ -92,7 +93,7 @@ public class ImportExportActivity extends BaseActivity {
         otpPicker.removeAllViews();
         List<OtpEntry> items = app.getSession().vaultDoc().visibleOtps();
         if (items.isEmpty()) {
-            otpPicker.addView(Ui.caption(this, "还没有验证器。"));
+            otpPicker.addView(Ui.caption(this, Lang.t(287)));
             return;
         }
         for (OtpEntry e : items) {
@@ -105,7 +106,7 @@ public class ImportExportActivity extends BaseActivity {
             TextView t = Ui.text(this, e.displayTitle(), 14, Ui.text(this), false);
             t.setLayoutParams(Ui.lp(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             row.addView(t);
-            TextView q = Ui.text(this, "二维码", 13, Ui.primary(this), true);
+            TextView q = Ui.text(this, Lang.t(288), 13, Ui.primary(this), true);
             row.addView(q);
             row.setOnClickListener(v -> showQr(e));
             otpPicker.addView(row);
@@ -162,8 +163,8 @@ public class ImportExportActivity extends BaseActivity {
     }
 
     private void exportUris() {
-        Dialogs.confirm(this, "导出明文链接", "该文件包含所有验证器密钥（明文）。任何拿到它的人都能生成你的验证码。确认继续？",
-                "仍然导出", true, () -> startActivityForResult(
+        Dialogs.confirm(this, Lang.t(289), Lang.t(290),
+                Lang.t(291), true, () -> startActivityForResult(
                         intentCreate("otpauth-" + stamp() + ".txt", "text/plain"), REQ_EXPORT_URIS));
     }
 
@@ -174,32 +175,32 @@ public class ImportExportActivity extends BaseActivity {
         try {
             if (req == REQ_EXPORT_VAULT) {
                 writeUri(uri, currentEnvelope());
-                toast("已导出加密保险库");
+                toast(Lang.t(292));
             } else if (req == REQ_EXPORT_BUNDLE) {
                 writeUri(uri, makeBundle());
-                toast("已导出完整加密包");
+                toast(Lang.t(293));
             } else if (req == REQ_EXPORT_URIS) {
                 writeUri(uri, urisText().getBytes(StandardCharsets.UTF_8));
-                toast("已导出 otpauth 链接");
+                toast(Lang.t(294));
             } else if (req == REQ_EXPORT_QR) {
                 final String text = qrText;
-                Dialogs.askPassword(this, "确认主密码以导出二维码图片", pw -> {
-                    if (!PasswordOk(pw)) { toast("主密码错误"); return; }
+                Dialogs.askPassword(this, Lang.t(295), pw -> {
+                    if (!PasswordOk(pw)) { toast(Lang.t(296)); return; }
                     try {
                         Bitmap b = QrBitmap.render(text, 900);
                         ByteArrayOutputStream bos = new ByteArrayOutputStream();
                         b.compress(Bitmap.CompressFormat.PNG, 100, bos);
                         writeUri(uri, bos.toByteArray());
-                        toast("二维码已保存（明文图片，请妥善保管）");
+                        toast(Lang.t(297));
                     } catch (Exception e) {
-                        toast("保存失败: " + e.getMessage());
+                        toast(Lang.t(221) + e.getMessage());
                     }
                 });
             } else if (req == REQ_IMPORT_FILE) {
                 importFile(uri);
             }
         } catch (Exception e) {
-            toast("操作失败: " + e.getMessage());
+            toast(Lang.t(298) + e.getMessage());
         }
     }
 
@@ -273,33 +274,33 @@ public class ImportExportActivity extends BaseActivity {
             }
         }
         final byte[] vault = vaultRef[0];
-        if (vault == null) throw new IllegalArgumentException("压缩包里没有 vault.vbf");
-        Dialogs.askPassword(this, "输入该备份文件的主密码", pw -> {
+        if (vault == null) throw new IllegalArgumentException(Lang.t(299));
+        Dialogs.askPassword(this, Lang.t(300), pw -> {
             try {
                 VaultDoc imported = VaultDoc.fromJsonString(new String(Crypto.open(pw, vault), StandardCharsets.UTF_8));
                 int n = 0;
                 for (byte[][] a : atts) {
                     if (app.attachments().putRaw(new String(a[0], StandardCharsets.UTF_8), a[1])) n++;
                 }
-                mergeImported(imported, n + " 张照片");
+                mergeImported(imported, n + Lang.t(301));
             } catch (Crypto.WrongPasswordException e) {
-                toast("主密码错误");
+                toast(Lang.t(296));
             } catch (Exception e) {
-                toast("导入失败: " + e.getMessage());
+                toast(Lang.t(302) + e.getMessage());
             }
         });
     }
 
     private void importEnvelopeBytes(byte[] envelope) throws Exception {
-        if (envelope == null || envelope.length < 8) throw new IllegalArgumentException("文件太小，不是有效备份");
-        Dialogs.askPassword(this, "输入该文件的主密码", pw -> {
+        if (envelope == null || envelope.length < 8) throw new IllegalArgumentException(Lang.t(303));
+        Dialogs.askPassword(this, Lang.t(304), pw -> {
             try {
                 VaultDoc imported = VaultDoc.fromJsonString(new String(Crypto.open(pw, envelope), StandardCharsets.UTF_8));
                 mergeImported(imported, "");
             } catch (Crypto.WrongPasswordException e) {
-                toast("主密码错误");
+                toast(Lang.t(296));
             } catch (Exception e) {
-                toast("导入失败: " + e.getMessage());
+                toast(Lang.t(302) + e.getMessage());
             }
         });
     }
@@ -311,19 +312,19 @@ public class ImportExportActivity extends BaseActivity {
         try {
             app.store.save(app.getSession().password(), merged);
         } catch (Exception e) {
-            toast("保存失败: " + e.getMessage());
+            toast(Lang.t(221) + e.getMessage());
             return;
         }
         app.getSession().unlock(merged, app.getSession().password());
         app.requestReSync(3000);
-        Dialogs.info(this, "导入完成", r.summary() + (extra.isEmpty() ? "" : "\n照片：" + extra));
-        stats.setText(merged.accountCount() + " 个账号 · " + merged.otpCount() + " 个验证器");
+        Dialogs.info(this, Lang.t(305), r.summary() + (extra.isEmpty() ? "" : Lang.t(306) + extra));
+        stats.setText(merged.accountCount() + Lang.t(270) + merged.otpCount() + Lang.t(307));
         rebuildPicker();
     }
 
     private byte[] readUri(Uri uri) throws Exception {
         try (InputStream in = getContentResolver().openInputStream(uri)) {
-            if (in == null) throw new IOException("无法打开文件");
+            if (in == null) throw new IOException(Lang.t(308));
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             int n;
@@ -334,7 +335,7 @@ public class ImportExportActivity extends BaseActivity {
 
     private void writeUri(Uri uri, byte[] data) throws Exception {
         try (OutputStream out = getContentResolver().openOutputStream(uri)) {
-            if (out == null) throw new IOException("无法写入文件");
+            if (out == null) throw new IOException(Lang.t(309));
             out.write(data);
             out.flush();
         }
@@ -369,7 +370,7 @@ public class ImportExportActivity extends BaseActivity {
         uriText.setTextIsSelectable(true);
         uriText.setPadding(0, Ui.dp(this, 10), 0, 0);
         wrap.addView(uriText);
-        TextView save = Ui.ghostButton(this, "保存为 PNG 图片");
+        TextView save = Ui.ghostButton(this, Lang.t(310));
         LinearLayout.LayoutParams slp = Ui.match(Ui.dp(this, 48));
         slp.topMargin = Ui.dp(this, 10);
         save.setLayoutParams(slp);
@@ -377,7 +378,7 @@ public class ImportExportActivity extends BaseActivity {
                 intentCreate("otpauth-" + stamp() + ".png", "image/png"), REQ_EXPORT_QR));
         wrap.addView(save);
         android.app.AlertDialog d = new android.app.AlertDialog.Builder(this).setView(wrap)
-                .setPositiveButton("关闭", null).create();
+                .setPositiveButton(Lang.t(189), null).create();
         d.show();
         Dialogs.paint(d, false);
     }

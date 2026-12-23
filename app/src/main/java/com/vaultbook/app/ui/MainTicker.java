@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.widget.ProgressBar;
+import com.vaultbook.app.core.Lang;
 import android.widget.TextView;
 
 import com.vaultbook.app.core.OtpEntry;
@@ -25,7 +26,7 @@ public final class MainTicker implements Runnable {
                 code.setText(Totp.sampleCode(e, now));
                 int remain = (int) Totp.remainingSeconds(now, e.period);
                 bar.setProgress(remain);
-                bar.setContentDescription(remain + " 秒");
+                bar.setContentDescription(remain + Lang.t(324));
             } catch (Exception ignored) { }
         }
         if (activity.isUiResumed()) activity.scheduleTick(this, 500);

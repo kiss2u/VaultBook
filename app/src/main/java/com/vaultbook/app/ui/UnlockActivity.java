@@ -1,6 +1,7 @@
 package com.vaultbook.app.ui;
 
 import android.content.Intent;
+import com.vaultbook.app.core.Lang;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -62,37 +63,37 @@ public class UnlockActivity extends BaseActivity {
         column.addView(badge);
         column.addView(Ui.space(this, 22));
 
-        TextView title = Ui.text(this, setup ? "创建你的保险库" : "密匣已锁定", 26, Ui.text(this), true);
+        TextView title = Ui.text(this, setup ? Lang.t(545) : Lang.t(546), 26, Ui.text(this), true);
         title.setGravity(Gravity.CENTER);
         column.addView(title);
         column.addView(Ui.space(this, 8));
         TextView sub = Ui.text(this, setup
-                ? "所有账号与验证器都用这把主密码加密，只保存在本机。请妥善保管，忘记后无法恢复。"
-                : "输入主密码解锁", 14, Ui.text2(this), false);
+                ? Lang.t(547)
+                : Lang.t(548), 14, Ui.text2(this), false);
         sub.setGravity(Gravity.CENTER);
         column.addView(sub);
         column.addView(Ui.space(this, 30));
 
-        TextView label1 = Ui.text(this, "主密码", 12, Ui.text2(this), true);
+        TextView label1 = Ui.text(this, Lang.t(268), 12, Ui.text2(this), true);
         label1.setLayoutParams(Ui.matchWrap());
         column.addView(label1);
         column.addView(Ui.space(this, 6));
-        passwordInput = Ui.input(this, "至少 6 位");
+        passwordInput = Ui.input(this, Lang.t(494));
         passwordInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         passwordInput.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_NEXT);
         column.addView(passwordInput);
 
         if (setup) {
             column.addView(Ui.space(this, 14));
-            TextView label2 = Ui.text(this, "确认主密码", 12, Ui.text2(this), true);
+            TextView label2 = Ui.text(this, Lang.t(549), 12, Ui.text2(this), true);
             label2.setLayoutParams(Ui.matchWrap());
             column.addView(label2);
             column.addView(Ui.space(this, 6));
-            confirmInput = Ui.input(this, "再输入一次");
+            confirmInput = Ui.input(this, Lang.t(492));
             confirmInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
             column.addView(confirmInput);
             column.addView(Ui.space(this, 10));
-            TextView hint = Ui.caption(this, "加密方式：PBKDF2-HMAC-SHA256 + AES-256-GCM，10 万次迭代");
+            TextView hint = Ui.caption(this, Lang.t(550));
             hint.setGravity(Gravity.CENTER);
             column.addView(hint);
         }
@@ -103,20 +104,20 @@ public class UnlockActivity extends BaseActivity {
         column.addView(errorText);
         column.addView(Ui.space(this, 18));
 
-        TextView action = Ui.primaryButton(this, setup ? "创建保险库" : "解锁");
+        TextView action = Ui.primaryButton(this, setup ? Lang.t(551) : Lang.t(552));
         action.setOnClickListener(v -> onPrimary());
         column.addView(action);
 
         if (!setup && app.prefs.biometricUnlock() && Bio.hasWrapped(this, app.prefs)) {
             column.addView(Ui.space(this, 12));
-            biometricButton = Ui.ghostButton(this, "使用生物识别解锁");
+            biometricButton = Ui.ghostButton(this, Lang.t(553));
             biometricButton.setOnClickListener(v -> tryBiometric());
             column.addView(biometricButton);
         }
 
         if (setup && app.store.backupFile().exists()) {
             column.addView(Ui.space(this, 12));
-            TextView restore = Ui.text(this, "检测到上次的备份文件，可尝试恢复", 13, Ui.primary(this), false);
+            TextView restore = Ui.text(this, Lang.t(554), 13, Ui.primary(this), false);
             restore.setGravity(Gravity.CENTER);
             restore.setPadding(Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8));
             restore.setOnClickListener(v -> restoreBackup());
@@ -124,7 +125,7 @@ public class UnlockActivity extends BaseActivity {
         }
 
         column.addView(Ui.space(this, 24));
-        TextView footer = Ui.caption(this, "无账号 · 无追踪 · 数据仅在本机与你的 WebDAV");
+        TextView footer = Ui.caption(this, Lang.t(555));
         footer.setGravity(Gravity.CENTER);
         column.addView(footer);
 
@@ -140,7 +141,7 @@ public class UnlockActivity extends BaseActivity {
     @Override protected void onResume() {
         super.onResume();
         // Default to fingerprint/face on open: prompt once, no extra tap.
-        // Cancelling (negative button "使用主密码") falls back to the password field below.
+        // Cancelling (negative button Lang.t(233)) falls back to the password field below.
         if (autoBio && !bioAutoTried) {
             bioAutoTried = true;
             tryBiometric();
@@ -162,8 +163,8 @@ public class UnlockActivity extends BaseActivity {
         char[] pw = passwordInput.getText().toString().toCharArray();
         if (setup) {
             char[] confirm = confirmInput.getText().toString().toCharArray();
-            if (pw.length < 6) { showError("主密码至少 6 位"); return; }
-            if (!PasswordGen.same(pw, confirm)) { showError("两次输入的主密码不一致"); return; }
+            if (pw.length < 6) { showError(Lang.t(556)); return; }
+            if (!PasswordGen.same(pw, confirm)) { showError(Lang.t(557)); return; }
             createVault(pw);
         } else {
             unlock(pw);
@@ -176,15 +177,15 @@ public class UnlockActivity extends BaseActivity {
             app.store.save(pw, doc);
             app.getSession().unlock(doc, pw);
             if (Bio.supported(this)) {
-                android.app.AlertDialog dlg = Dialogs.confirm(this, "启用生物识别解锁",
-                        "下次打开时可用指纹/面容快速解锁，主密码仍可随时使用。", "启用", "暂不", false,
-                        () -> Bio.enroll(this, pw, () -> toast("已启用生物识别解锁"), msg -> toast("启用失败: " + msg)));
+                android.app.AlertDialog dlg = Dialogs.confirm(this, Lang.t(235),
+                        Lang.t(558), Lang.t(486), Lang.t(559), false,
+                        () -> Bio.enroll(this, pw, () -> toast(Lang.t(560)), msg -> toast(Lang.t(488) + msg)));
                 dlg.setOnDismissListener(d -> goMain());
             } else {
                 goMain();
             }
         } catch (Exception e) {
-            showError("创建失败: " + e.getMessage());
+            showError(Lang.t(561) + e.getMessage());
         }
     }
 
@@ -198,10 +199,10 @@ public class UnlockActivity extends BaseActivity {
             }
             goMain();
         } catch (Crypto.WrongPasswordException e) {
-            showError("主密码错误");
+            showError(Lang.t(296));
             passwordInput.selectAll();
         } catch (Exception e) {
-            showError("无法打开保险库: " + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()));
+            showError(Lang.t(562) + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()));
         }
     }
 
@@ -216,22 +217,22 @@ public class UnlockActivity extends BaseActivity {
                 app.getSession().unlock(doc, pw);
                 goMain();
             } catch (Exception e) {
-                toast("生物识别解锁失败，请输入主密码");
+                toast(Lang.t(563));
             }
         });
     }
 
     private void restoreBackup() {
-        Dialogs.askPassword(this, "输入创建备份时的主密码", pw -> {
+        Dialogs.askPassword(this, Lang.t(564), pw -> {
             try {
                 byte[] bak = readAll(app.store.backupFile());
                 VaultDoc doc = VaultDoc.fromJsonString(new String(Crypto.open(pw, bak), java.nio.charset.StandardCharsets.UTF_8));
                 app.store.writeEnvelope(bak);
                 app.getSession().unlock(doc, pw);
-                toast("已从备份恢复");
+                toast(Lang.t(565));
                 goMain();
             } catch (Exception e) {
-                toast("恢复失败：密码错误或备份损坏");
+                toast(Lang.t(566));
             }
         });
     }

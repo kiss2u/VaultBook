@@ -1,6 +1,7 @@
 package com.vaultbook.app.io;
 
 import com.vaultbook.app.core.Base64;
+import com.vaultbook.app.core.Lang;
 import com.vaultbook.app.core.WebDavConfig;
 
 import java.io.ByteArrayOutputStream;
@@ -199,7 +200,7 @@ public final class WebDavClient {
         String parent = parentUrl(c);
         if (parent == null) return;
         int scheme = parent.indexOf("://");
-        if (scheme < 0) throw new WebDavException(-1, "地址需要以 http:// 或 https:// 开头");
+        if (scheme < 0) throw new WebDavException(-1, Lang.t(62));
         int authEnd = parent.indexOf('/', scheme + 3);
         String authority = authEnd < 0 ? parent : parent.substring(0, authEnd);
         String path = authEnd < 0 ? "" : parent.substring(authEnd);
@@ -211,7 +212,7 @@ public final class WebDavClient {
             if (r.ok()) continue;
             if (r.status == 405 || r.status == 301 || r.status == 302 || r.status == 403) continue; // exists
             if (r.status == 409) continue;
-            throw new WebDavException(r.status, "创建远程目录失败: " + r.statusLine);
+            throw new WebDavException(r.status, Lang.t(63) + r.statusLine);
         }
     }
 
@@ -236,17 +237,17 @@ public final class WebDavClient {
     public void ensureAttachmentsDir(WebDavConfig cfg) throws IOException {
         String url = fileUrl(cfg); // points to vault file
         int slash = url.lastIndexOf('/');
-        if (slash <= 0) throw new IOException("remotePath 需含至少一级目录，例如 vaultbook/vault.vbf");
+        if (slash <= 0) throw new IOException(Lang.t(64));
         String dirUrl = encodeUrl(url.substring(0, slash + 1) + "attachments");
         Response r = mkcol(dirUrl);
         if (!r.ok() && r.status != 409 && r.status != 405) {
-            throw new WebDavException(r.status, "创建云端附件目录失败: " + r.statusLine);
+            throw new WebDavException(r.status, Lang.t(65) + r.statusLine);
         }
     }
 
     public String attachmentUrl(WebDavConfig cfg, String name) {
         String rel = attachmentRemote(cfg, name);
-        if (rel == null) throw new IllegalArgumentException("文件名非法: " + name);
+        if (rel == null) throw new IllegalArgumentException(Lang.t(66) + name);
         return encodeUrl(joinPath(cfg.url, rel));
     }
 }

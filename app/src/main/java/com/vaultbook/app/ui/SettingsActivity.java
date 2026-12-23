@@ -9,6 +9,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.vaultbook.app.R;
+import com.vaultbook.app.core.Lang;
 import com.vaultbook.app.io.Prefs;
 
 /** App-level settings; the vault itself (WebDAV etc.) lives in SyncActivity / ImportExportActivity. */
@@ -27,59 +28,61 @@ public class SettingsActivity extends BaseActivity {
         TextView back = Ui.iconButton(this, R.drawable.ic_back);
         back.setOnClickListener(v -> finish());
         bar.addView(back);
-        bar.addView(topTitle("设置"));
+        bar.addView(topTitle(Lang.t(439)));
         page.addView(bar);
 
         LinearLayout body = Ui.column(this);
         body.setPadding(Ui.dp(this, 20), 0, Ui.dp(this, 20), Ui.dp(this, 40));
 
-        body.addView(section("外观"));
-        body.addView(rowCard("主题", themeLabel(), v -> chooseTheme()));
-        body.addView(rowCard("遮挡截图/最近任务预览", app.prefs.secureScreen() ? "已开启" : "关闭",
+        body.addView(section(Lang.t(440)));
+        body.addView(rowCard(Lang.t(441), themeLabel(), v -> chooseTheme()));
+        body.addView(rowCard(Lang.t(601), languageLabel(), v -> chooseLanguage()));
+        body.addView(Ui.caption(this, Lang.t(602)));
+        body.addView(rowCard(Lang.t(442), app.prefs.secureScreen() ? Lang.t(443) : Lang.t(189),
                 v -> {
                     app.prefs.setSecureScreen(!app.prefs.secureScreen());
                     // 1.0.15: takes effect immediately (BaseActivity applies
                     // the flag in onResume and here); no re-entry needed.
                     applySecureScreen();
-                    toast(app.prefs.secureScreen() ? "已开启，截图与最近任务预览已遮挡" : "已关闭，可以截屏了");
+                    toast(app.prefs.secureScreen() ? Lang.t(444) : Lang.t(445));
                     build();
                 }));
 
-        body.addView(section("安全"));
-        body.addView(rowCard("生物识别解锁", app.prefs.biometricUnlock() && Bio.hasWrapped(this, app.prefs) ? "已开启" : "关闭",
+        body.addView(section(Lang.t(446)));
+        body.addView(rowCard(Lang.t(447), app.prefs.biometricUnlock() && Bio.hasWrapped(this, app.prefs) ? Lang.t(443) : Lang.t(189),
                 v -> biometrics()));
-        body.addView(rowCard("复制后自动清除剪贴板", app.prefs.clipboardClear() ? "30 秒" : "关闭",
+        body.addView(rowCard(Lang.t(448), app.prefs.clipboardClear() ? Lang.t(449) : Lang.t(189),
                 v -> {
                     app.prefs.setClipboardClear(!app.prefs.clipboardClear());
                     build();
                 }));
-        body.addView(rowCard("离开后自动锁定", timeoutLabel(), v -> chooseTimeout()));
-        body.addView(rowCard("修改主密码", "重新加密整个保险库", v -> changePassword()));
-        body.addView(Ui.caption(this, "自动锁定计时从离开应用或熄屏开始算起。"));
+        body.addView(rowCard(Lang.t(450), timeoutLabel(), v -> chooseTimeout()));
+        body.addView(rowCard(Lang.t(451), Lang.t(452), v -> changePassword()));
+        body.addView(Ui.caption(this, Lang.t(453)));
 
-        body.addView(section("数据"));
-        body.addView(rowCard("WebDAV 同步", webdavLabel(), v -> {
+        body.addView(section(Lang.t(454)));
+        body.addView(rowCard(Lang.t(375), webdavLabel(), v -> {
             startActivity(new Intent(this, SyncActivity.class));
         }));
-        body.addView(rowCard("导入 / 导出 / 二维码", "加密备份、otpauth、二维码", v -> {
+        body.addView(rowCard(Lang.t(455), Lang.t(456), v -> {
             startActivity(new Intent(this, ImportExportActivity.class));
         }));
-        body.addView(Ui.caption(this, "附件照片单独加密存放，导出数据文件不含照片；如需完整迁移请使用“导出加密包”。"));
+        body.addView(Ui.caption(this, Lang.t(457)));
 
-        body.addView(section("更新"));
-        body.addView(rowCard("检查更新", "当前 " + versionName(), v -> UpdateManager.checkManual(this)));
-        body.addView(rowCard("启动时静默检查更新", app.prefs.silentUpdateCheck() ? "已开启" : "关闭",
+        body.addView(section(Lang.t(458)));
+        body.addView(rowCard(Lang.t(459), Lang.t(460) + versionName(), v -> UpdateManager.checkManual(this)));
+        body.addView(rowCard(Lang.t(461), app.prefs.silentUpdateCheck() ? Lang.t(443) : Lang.t(189),
                 v -> {
                     app.prefs.setSilentUpdateCheck(!app.prefs.silentUpdateCheck());
                     build();
                 }));
-        body.addView(Ui.caption(this, "更新来自 GitHub 正式发布，下载后校验签名一致才安装；静默检查每天最多一次，只在有新版本时提醒。"));
+        body.addView(Ui.caption(this, Lang.t(462)));
 
-        body.addView(section("关于"));
-        body.addView(rowCard("关于密匣", "版本 " + versionName() + " · 安全设计说明", v -> {
+        body.addView(section(Lang.t(463)));
+        body.addView(rowCard(Lang.t(67), Lang.t(464) + versionName() + Lang.t(465), v -> {
             startActivity(new Intent(this, AboutActivity.class));
         }));
-        body.addView(rowCard("清空本机保险库", "删除全部数据与照片", v -> wipe()));
+        body.addView(rowCard(Lang.t(466), Lang.t(467), v -> wipe()));
 
         page.addView(Ui.scroll(this, body));
         setBody(page);
@@ -96,23 +99,23 @@ public class SettingsActivity extends BaseActivity {
 
     private String themeLabel() {
         String t = app.prefs.theme();
-        if (Prefs.THEME_LIGHT.equals(t)) return "浅色";
-        if (Prefs.THEME_DARK.equals(t)) return "深色";
-        return "跟随系统";
+        if (Prefs.THEME_LIGHT.equals(t)) return Lang.t(468);
+        if (Prefs.THEME_DARK.equals(t)) return Lang.t(469);
+        return Lang.t(470);
     }
 
     private String timeoutLabel() {
         int s = app.prefs.lockTimeoutSeconds();
-        if (s <= 0) return "立即";
-        if (s < 60) return s + " 秒";
-        return (s / 60) + " 分钟";
+        if (s <= 0) return Lang.t(471);
+        if (s < 60) return s + Lang.t(324);
+        return (s / 60) + Lang.t(472);
     }
 
     private String webdavLabel() {
-        if (!app.getSession().vaultDoc().webdav.configured()) return "未配置";
+        if (!app.getSession().vaultDoc().webdav.configured()) return Lang.t(473);
         long at = app.getSession().vaultDoc().webdav.lastSyncAt;
-        if (at == 0) return "已配置 · 尚未同步";
-        return "已配置 · " + com.vaultbook.app.ui.UiFormat.when(at);
+        if (at == 0) return Lang.t(474);
+        return Lang.t(475) + com.vaultbook.app.ui.UiFormat.when(at);
     }
 
     private TextView section(String title) {
@@ -143,9 +146,28 @@ public class SettingsActivity extends BaseActivity {
         return card;
     }
 
+    private String languageLabel() {
+        String l = app.prefs.language();
+        if (Prefs.LANG_ZH.equals(l)) return Lang.t(603);
+        if (Prefs.LANG_EN.equals(l)) return "English";
+        if (Prefs.LANG_JA.equals(l)) return Lang.t(604);
+        return Lang.t(470);
+    }
+
+    private void chooseLanguage() {
+        String[] labels = {Lang.t(470), Lang.t(603), "English", Lang.t(604)};
+        String[] vals = {Prefs.LANG_SYSTEM, Prefs.LANG_ZH, Prefs.LANG_EN, Prefs.LANG_JA};
+        Dialogs.sheet(this, Lang.t(601), labels, -1, idx -> {
+            int i = Integer.parseInt(idx);
+            app.prefs.setLanguage(vals[i]);
+            Lang.init(vals[i], java.util.Locale.getDefault().getLanguage());
+            recreate();
+        });
+    }
+
     private void chooseTheme() {
-        String[] labels = {"跟随系统", "浅色", "深色"};
-        Dialogs.sheet(this, "主题", labels, -1, idx -> {
+        String[] labels = {Lang.t(470), Lang.t(468), Lang.t(469)};
+        Dialogs.sheet(this, Lang.t(441), labels, -1, idx -> {
             int i = Integer.parseInt(idx);
             app.prefs.setTheme(i == 0 ? Prefs.THEME_SYSTEM : i == 1 ? Prefs.THEME_LIGHT : Prefs.THEME_DARK);
             recreate();
@@ -153,53 +175,53 @@ public class SettingsActivity extends BaseActivity {
     }
 
     private void chooseTimeout() {
-        String[] labels = {"立即锁定", "30 秒", "1 分钟", "5 分钟", "15 分钟", "1 小时"};
+        String[] labels = {Lang.t(476), Lang.t(449), Lang.t(477), Lang.t(478), Lang.t(479), Lang.t(480)};
         int[] vals = {0, 30, 60, 300, 900, 3600};
-        Dialogs.sheet(this, "自动锁定", labels, -1, idx -> {
+        Dialogs.sheet(this, Lang.t(481), labels, -1, idx -> {
             int i = Integer.parseInt(idx);
             app.prefs.setLockTimeoutSeconds(vals[i]);
             build();
-            toast("自动锁定：" + labels[i]);
+            toast(Lang.t(482) + labels[i]);
         });
     }
 
     private void biometrics() {
         if (app.prefs.biometricUnlock() && Bio.hasWrapped(this, app.prefs)) {
-            Dialogs.confirm(this, "关闭生物识别解锁", "之后只能用主密码解锁。", "关闭", true, () -> {
+            Dialogs.confirm(this, Lang.t(483), Lang.t(484), Lang.t(189), true, () -> {
                 Bio.forget(app.prefs);
                 app.prefs.setBiometricUnlock(false);
                 build();
             });
         } else if (Bio.supported(this)) {
-            Dialogs.confirm(this, "启用生物识别解锁", "使用指纹/面容快速解锁。设备需要先设置锁屏。", "启用", false,
+            Dialogs.confirm(this, Lang.t(235), Lang.t(485), Lang.t(486), false,
                     () -> Bio.enroll(this, app.getSession().password().clone(),
-                            () -> { toast("已启用"); build(); },
-                            msg -> toast("启用失败: " + msg)));
+                            () -> { toast(Lang.t(487)); build(); },
+                            msg -> toast(Lang.t(488) + msg)));
         } else {
-            Dialogs.info(this, "不可用", "此设备没有可用的生物识别，或尚未设置锁屏。");
+            Dialogs.info(this, Lang.t(489), Lang.t(490));
         }
     }
 
     private void changePassword() {
-        android.widget.EditText p1 = Ui.input(this, "新的主密码（至少 6 位）");
+        android.widget.EditText p1 = Ui.input(this, Lang.t(491));
         p1.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        android.widget.EditText p2 = Ui.input(this, "再输入一次");
+        android.widget.EditText p2 = Ui.input(this, Lang.t(492));
         p2.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
         LinearLayout box = Ui.column(this);
         int pad = Ui.dp(this, 20);
         box.setPadding(pad, Ui.dp(this, 8), pad, 0);
-        box.addView(Ui.caption(this, "新的主密码会同时用于本机与 WebDAV 云端文件。修改后建议立即同步一次。"));
+        box.addView(Ui.caption(this, Lang.t(493)));
         box.addView(Ui.space(this, 8));
         box.addView(p1);
         box.addView(Ui.space(this, 8));
         box.addView(p2);
         android.app.AlertDialog d = new android.app.AlertDialog.Builder(this)
-                .setTitle("修改主密码").setView(box)
-                .setPositiveButton("确定", null).setNegativeButton("取消", null).create();
+                .setTitle(Lang.t(451)).setView(box)
+                .setPositiveButton(Lang.t(267), null).setNegativeButton(Lang.t(164), null).create();
         d.setOnShowListener(x -> d.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String a = p1.getText().toString(), b = p2.getText().toString();
-            if (a.length() < 6) { toast("至少 6 位"); return; }
-            if (!a.equals(b)) { toast("两次输入不一致"); return; }
+            if (a.length() < 6) { toast(Lang.t(494)); return; }
+            if (!a.equals(b)) { toast(Lang.t(495)); return; }
             char[] np = a.toCharArray();
             try {
                 app.store.save(np, app.getSession().vaultDoc());
@@ -210,14 +232,14 @@ public class SettingsActivity extends BaseActivity {
                     // that decrypts to a password the vault no longer opens.
                     Bio.forget(app.prefs);
                     Bio.enroll(this, np,
-                            () -> toast("主密码已修改，生物识别已更新"),
-                            msg -> toast("主密码已修改，生物识别需重新启用: " + msg));
+                            () -> toast(Lang.t(496)),
+                            msg -> toast(Lang.t(497) + msg));
                 }
                 d.dismiss();
-                toast("主密码已修改");
+                toast(Lang.t(498));
                 app.requestReSync(3000);
             } catch (Exception e) {
-                toast("保存失败: " + e.getMessage());
+                toast(Lang.t(221) + e.getMessage());
             }
         }));
         d.show();
@@ -225,8 +247,8 @@ public class SettingsActivity extends BaseActivity {
     }
 
     private void wipe() {
-        Dialogs.confirm(this, "清空本机保险库", "这会删除本机全部账号、验证器与加密照片。云端 WebDAV 上的数据不会被删除。此操作不可恢复。",
-                "清空并退出", true, () -> {
+        Dialogs.confirm(this, Lang.t(466), Lang.t(499),
+                Lang.t(500), true, () -> {
                     try {
                         app.attachments().deleteAll();
                         app.store.wipe();
@@ -236,7 +258,7 @@ public class SettingsActivity extends BaseActivity {
                         startActivity(new Intent(this, UnlockActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
                         finish();
                     } catch (Exception e) {
-                        toast("清空失败: " + e.getMessage());
+                        toast(Lang.t(501) + e.getMessage());
                     }
                 });
     }

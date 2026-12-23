@@ -17,25 +17,25 @@ public final class BioErrors {
     private BioErrors() {}
 
     public static String describe(Throwable e) {
-        if (e == null) return "未知错误";
+        if (e == null) return Lang.t(3);
         Throwable cause = e.getCause();
         String cn = simpleName(e);
         String cc = cause == null ? "" : simpleName(cause);
         if ("IllegalBlockSizeException".equals(cn) || "IllegalBlockSizeException".equals(cc)) {
-            return "密钥未获授权，请重新启用生物识别解锁";
+            return Lang.t(4);
         }
         if ("UserNotAuthenticatedException".equals(cn)
                 || "KeyPermanentlyInvalidatedException".equals(cn)
                 || "UnrecoverableKeyException".equals(cn)
                 || "UserNotAuthenticatedException".equals(cc)
                 || "KeyPermanentlyInvalidatedException".equals(cc)) {
-            return "生物识别信息已变更，请重新启用";
+            return Lang.t(5);
         }
         if ("AEADBadTagException".equals(cn) || "AEADBadTagException".equals(cc)) {
-            return "解密失败，请重新启用生物识别";
+            return Lang.t(6);
         }
         if ("InvalidKeyException".equals(cn) && cause == null) {
-            return "密钥不可用，请重新启用生物识别解锁";
+            return Lang.t(7);
         }
         String msg = e.getMessage();
         if (msg != null && !msg.isEmpty()) return cn + ": " + msg;

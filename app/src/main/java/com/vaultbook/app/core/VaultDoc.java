@@ -43,7 +43,7 @@ public class VaultDoc {
     public static VaultDoc fromJson(Map<String, Object> m) {
         VaultDoc d = new VaultDoc();
         String format = Json.str(m, "format", "");
-        if (!format.isEmpty() && !FORMAT.equals(format)) throw new IllegalArgumentException("不是 VaultBook 数据文件");
+        if (!format.isEmpty() && !FORMAT.equals(format)) throw new IllegalArgumentException(Lang.t(23));
         d.vaultId = Json.str(m, "vaultId", d.vaultId);
         for (Object o : Json.list(m.get("accounts"))) d.accounts.add(AccountEntry.fromJson(Json.map(o)));
         for (Object o : Json.list(m.get("otp"))) d.otpEntries.add(OtpEntry.fromJson(Json.map(o)));
@@ -54,7 +54,7 @@ public class VaultDoc {
 
     public static VaultDoc fromJsonString(String s) {
         Object o = Json.parse(s);
-        if (!(o instanceof Map)) throw new IllegalArgumentException("数据格式错误");
+        if (!(o instanceof Map)) throw new IllegalArgumentException(Lang.t(24));
         return fromJson(Json.map(o));
     }
 

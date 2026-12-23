@@ -44,10 +44,10 @@ public final class PasswordGen {
     public static String strengthLabel(int score) {
         switch (score) {
             case 0:
-            case 1: return "弱";
-            case 2: return "一般";
-            case 3: return "强";
-            default: return "很强";
+            case 1: return Lang.t(19);
+            case 2: return Lang.t(20);
+            case 3: return Lang.t(21);
+            default: return Lang.t(22);
         }
     }
 

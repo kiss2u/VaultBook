@@ -1,6 +1,7 @@
 package com.vaultbook.app.io;
 
 import com.vaultbook.app.core.Base64;
+import com.vaultbook.app.core.Lang;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -98,15 +99,15 @@ final class RawHttp {
     private static Res parse(byte[] all) throws IOException {
         String text = new String(all, StandardCharsets.UTF_8);
         int headEnd = text.indexOf("\r\n\r\n");
-        if (headEnd < 0) throw new IOException("HTTP 响应不完整");
+        if (headEnd < 0) throw new IOException(Lang.t(28));
         Res r = new Res();
         String[] lines = text.substring(0, headEnd).split("\r\n");
-        if (lines.length == 0) throw new IOException("HTTP 响应为空");
+        if (lines.length == 0) throw new IOException(Lang.t(29));
         r.statusLine = lines[0];
         String[] parts = lines[0].split(" ");
-        if (parts.length < 2) throw new IOException("无法解析状态行: " + lines[0]);
+        if (parts.length < 2) throw new IOException(Lang.t(30) + lines[0]);
         try { r.status = Integer.parseInt(parts[1]); }
-        catch (NumberFormatException e) { throw new IOException("无法解析状态码: " + lines[0]); }
+        catch (NumberFormatException e) { throw new IOException(Lang.t(31) + lines[0]); }
 
         int offset = headEnd + 4;
         for (int i = 1; i < lines.length; i++) {
