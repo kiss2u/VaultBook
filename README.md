@@ -2,6 +2,8 @@
 
 作者：Joe 与 Muse
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 「账号本子」+ 验证器（Aegis 风格）的结合体，**纯本地加密**，可选 WebDAV 同步。
 
 APK：`dist/VaultBook-1.0.0.apk`（minSdk 26 / targetSdk 34，纯平台 API，无 AndroidX、无第三方库）
