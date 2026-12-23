@@ -11,7 +11,7 @@
 [![Build](https://github.com/kiss2u/VaultBook/actions/workflows/build.yml/badge.svg)](https://github.com/kiss2u/VaultBook/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/kiss2u/VaultBook)](https://github.com/kiss2u/VaultBook/releases/latest)
 
-作者：Joe 与 Muse · 已在真机（Honor Magic V2）日常使用验证，真实账号与验证器长期绑定运行
+作者：Joe 与 Muse
 
 </div>
 
