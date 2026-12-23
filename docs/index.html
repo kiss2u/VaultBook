@@ -33,6 +33,8 @@
   nav .links{display:flex;gap:22px;font-size:14.5px}
   nav .links a{color:var(--muted)}
   nav .links a:hover{color:var(--text);text-decoration:none}
+  .lang-btn{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 14px;font-size:13.5px;cursor:pointer}
+  .lang-btn:hover{border-color:#31405f}
 
   /* hero */
   .hero{
@@ -144,32 +146,33 @@
   <div class="wrap">
     <div class="brand">VaultBook <span>密匣</span></div>
     <div class="links">
-      <a href="#demo" class="hide-m">演示</a>
-      <a href="#features" class="hide-m">功能</a>
-      <a href="#download">下载</a>
+      <a href="#demo" class="hide-m"><span data-en="Demo">演示</span></a>
+      <a href="#features" class="hide-m"><span data-en="Features">功能</span></a>
+      <a href="#download"><span data-en="Download">下载</span></a>
       <a href="https://github.com/kiss2u/VaultBook">GitHub</a>
+      <button class="lang-btn" id="langToggle" type="button">EN</button>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <div class="badge">Android · <b>完全离线</b> · 无隐私风险</div>
+    <div class="badge">Android · <b><span data-en="Fully offline">完全离线</span></b> · <span data-en="No privacy risk">无隐私风险</span></div>
     <h1>VaultBook <span class="cn">密匣</span></h1>
-    <p class="tagline">密码与验证器，一处安放</p>
-    <p class="sub">账号密码与动态验证码合二为一，扫码即添加、跨查一搜即达。<b>完全离线备份，数据不出手机、不上云</b>，没有账号体系，没有隐私风险。</p>
+    <p class="tagline"><span data-en="Your passwords and authenticator, in one place">密码与验证器，一处安放</span></p>
+    <p class="sub"><span data-en="Account passwords and one-time codes together — scan to add, cross-search to find. ">账号密码与动态验证码合二为一，扫码即添加、跨查一搜即达。</span><b><span data-en="Fully offline backup: data never leaves your phone, never goes to the cloud">完全离线备份，数据不出手机、不上云</span></b><span data-en=", no account system, no privacy risk.">，没有账号体系，没有隐私风险。</span></p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/kiss2u/VaultBook/releases/latest">下载最新版 APK</a>
-      <a class="btn btn-ghost" href="https://github.com/kiss2u/VaultBook">在 GitHub 查看源码</a>
+      <a class="btn btn-primary" href="https://github.com/kiss2u/VaultBook/releases/latest"><span data-en="Download the latest APK">下载最新版 APK</span></a>
+      <a class="btn btn-ghost" href="https://github.com/kiss2u/VaultBook"><span data-en="View source on GitHub">在 GitHub 查看源码</span></a>
     </div>
-    <p class="note">覆盖安装升级即可，数据保留；请勿先卸载再安装。</p>
+    <p class="note"><span data-en="Install over the existing app to upgrade; data is kept. Never uninstall first.">覆盖安装升级即可，数据保留；请勿先卸载再安装。</span></p>
   </div>
 </header>
 
 <section id="demo">
   <div class="wrap">
-    <h2>28 秒看懂密匣</h2>
-    <p class="lead">解锁、账号与验证器合一、动态码实时刷新、扫码添加、跨查搜索、完全离线备份。</p>
+    <h2><span data-en="VaultBook in 28 seconds">28 秒看懂密匣</span></h2>
+    <p class="lead"><span data-en="Unlock, accounts and authenticator combined, live codes, scan to add, cross-search, fully offline backup.">解锁、账号与验证器合一、动态码实时刷新、扫码添加、跨查搜索、完全离线备份。</span></p>
     <div class="video-box">
       <video controls playsinline preload="metadata"
              src="https://github.com/user-attachments/assets/ed620995-34b1-40ec-bb12-c2ae1848ecff"></video>
@@ -179,23 +182,23 @@
 
 <section>
   <div class="wrap">
-    <h2>界面一览</h2>
-    <p class="lead">简洁克制，打开就能用。</p>
+    <h2><span data-en="A look inside">界面一览</span></h2>
+    <p class="lead"><span data-en="Clean and restrained — ready the moment you open it.">简洁克制，打开就能用。</span></p>
     <div class="shots">
       <figure class="shot">
         <img src="screenshots/accounts.svg" alt="账号列表" loading="lazy">
-        <figcaption>账号列表</figcaption>
-        <p>密码与关联验证器同列显示，动态码一目了然。</p>
+        <figcaption><span data-en="Accounts">账号列表</span></figcaption>
+        <p><span data-en="Passwords and linked authenticators side by side, live codes at a glance.">密码与关联验证器同列显示，动态码一目了然。</span></p>
       </figure>
       <figure class="shot">
         <img src="screenshots/authenticator.svg" alt="验证器动态码" loading="lazy">
-        <figcaption>验证器</figcaption>
-        <p>动态码实时刷新，点按复制，倒计时清晰可见。</p>
+        <figcaption><span data-en="Authenticator">验证器</span></figcaption>
+        <p><span data-en="Live codes refresh in real time, tap to copy, clear countdown.">动态码实时刷新，点按复制，倒计时清晰可见。</span></p>
       </figure>
       <figure class="shot">
         <img src="screenshots/scanner.svg" alt="扫码添加" loading="lazy">
-        <figcaption>扫码添加</figcaption>
-        <p>全屏取景、取景框对准即识别，也可从图片导入。</p>
+        <figcaption><span data-en="Scan to add">扫码添加</span></figcaption>
+        <p><span data-en="Full-screen viewfinder — aim and it recognizes; image import works too.">全屏取景、取景框对准即识别，也可从图片导入。</span></p>
       </figure>
     </div>
   </div>
@@ -203,43 +206,43 @@
 
 <section id="features">
   <div class="wrap">
-    <h2>为日常使用而做</h2>
-    <p class="lead">不堆功能，只把密码库和验证器这两件事做到顺手。</p>
+    <h2><span data-en="Made for everyday use">为日常使用而做</span></h2>
+    <p class="lead"><span data-en="No feature bloat — just a password vault and authenticator, done smoothly.">不堆功能，只把密码库和验证器这两件事做到顺手。</span></p>
     <div class="features">
       <div class="feature">
         <div class="icon">🔐</div>
-        <h3>账号 + 验证器合一</h3>
-        <p>一个账号可关联一个验证器，一份数据两处显示；也可独立存在。新建账号时同屏添加验证器、恢复码与恢复照片，不用跳来跳去。</p>
+        <h3><span data-en="Accounts + authenticator in one">账号 + 验证器合一</span></h3>
+        <p><span data-en="Link one authenticator to an account — one record, shown in two places — or keep them separate. Add the authenticator, recovery codes and recovery photos on the same screen when creating an account.">一个账号可关联一个验证器，一份数据两处显示；也可独立存在。新建账号时同屏添加验证器、恢复码与恢复照片，不用跳来跳去。</span></p>
       </div>
       <div class="feature">
         <div class="icon">🔎</div>
-        <h3>跨查模糊搜索</h3>
-        <p>搜账号能找到关联验证器，搜验证器能反查账号；子序列模糊匹配，打几个字母就能定位，中英文都行。</p>
+        <h3><span data-en="Cross fuzzy search">跨查模糊搜索</span></h3>
+        <p><span data-en="Search accounts to find the linked authenticator, search authenticators to find the account. Subsequence fuzzy matching in Chinese and English.">搜账号能找到关联验证器，搜验证器能反查账号；子序列模糊匹配，打几个字母就能定位，中英文都行。</span></p>
       </div>
       <div class="feature">
         <div class="icon">📷</div>
-        <h3>扫码即添加</h3>
-        <p>相机扫码、相册图片识别、手动输入密钥三种方式。解码先做黑白二值化处理，识别快而稳，正常大小二维码即扫即加。</p>
+        <h3><span data-en="Scan to add">扫码即添加</span></h3>
+        <p><span data-en="Camera scan, image recognition, or manual key entry. Decoding binarizes to black-and-white first — fast and steady, normal-size QR codes scan instantly.">相机扫码、相册图片识别、手动输入密钥三种方式。解码先做黑白二值化处理，识别快而稳，正常大小二维码即扫即加。</span></p>
       </div>
       <div class="feature">
         <div class="icon">🛡️</div>
-        <h3>完全离线备份</h3>
-        <p>导出完整加密包（.vbz）自行保管，数据不出手机、不上云、不经过任何服务器，无隐私风险。换机导入即可恢复。</p>
+        <h3><span data-en="Fully offline backup">完全离线备份</span></h3>
+        <p><span data-en="Export a complete encrypted package (.vbz) and keep it yourself. Data never leaves your phone, never goes to the cloud, never touches a server — no privacy risk. Import on a new phone to restore.">导出完整加密包（.vbz）自行保管，数据不出手机、不上云、不经过任何服务器，无隐私风险。换机导入即可恢复。</span></p>
       </div>
       <div class="feature">
         <div class="icon">⬆️</div>
-        <h3>应用内更新</h3>
-        <p>新版由 GitHub Actions 自动构建发布，App 内检查更新、下载并校验签名后安装，不用再手动找安装包。</p>
+        <h3><span data-en="In-app updates">应用内更新</span></h3>
+        <p><span data-en="New versions are built and released automatically by GitHub Actions. Check, download and verify the signature right inside the app.">新版由 GitHub Actions 自动构建发布，App 内检查更新、下载并校验签名后安装，不用再手动找安装包。</span></p>
       </div>
       <div class="feature">
         <div class="icon">🌐</div>
-        <h3>三语界面</h3>
-        <p>中文 / English / 日本語，设置里切换，跟随系统或手动选择，立即生效（1.0.39 起）。</p>
+        <h3><span data-en="Trilingual UI">三语界面</span></h3>
+        <p><span data-en="中文 / English / 日本語 — switch in Settings, follow the system or choose manually, effective immediately (since 1.0.39).">中文 / English / 日本語，设置里切换，跟随系统或手动选择，立即生效（1.0.39 起）。</span></p>
       </div>
       <div class="feature">
         <div class="icon">🪶</div>
-        <h3>小而快</h3>
-        <p>纯原生实现，无臃肿框架，安装包约 1MB。启动、解锁、搜索都干脆利落。</p>
+        <h3><span data-en="Small and fast">小而快</span></h3>
+        <p><span data-en="Pure native implementation, no bloated frameworks, about 1 MB. Launch, unlock and search are all snappy.">纯原生实现，无臃肿框架，安装包约 1MB。启动、解锁、搜索都干脆利落。</span></p>
       </div>
     </div>
   </div>
@@ -248,19 +251,19 @@
 <section>
   <div class="wrap">
     <div class="strip">
-      <h2>你的秘密，只在你的手机里</h2>
-      <p>VaultBook 没有云端账号、没有数据收集、没有第三方分析。密码库加密存储于本机，备份是<b>完全离线</b>的加密文件，由你自己决定放在哪里——<b>无隐私风险</b>。</p>
+      <h2><span data-en="Your secrets stay on your phone">你的秘密，只在你的手机里</span></h2>
+      <p><span data-en="VaultBook has no cloud account, no data collection, no third-party analytics. Your vault is encrypted on-device, and backups are ">VaultBook 没有云端账号、没有数据收集、没有第三方分析。密码库加密存储于本机，备份是</span><b><span data-en="fully offline">完全离线</span></b><span data-en=" encrypted files that you store wherever you choose — ">的加密文件，由你自己决定放在哪里——</span><b><span data-en="no privacy risk">无隐私风险</span></b><span data-en=".">。</span></p>
     </div>
   </div>
 </section>
 
 <section id="download" class="download">
   <div class="wrap">
-    <h2>下载 VaultBook</h2>
-    <p class="lead">最新正式版在 GitHub Releases，签名构建，覆盖安装升级、数据保留。</p>
+    <h2><span data-en="Download VaultBook">下载 VaultBook</span></h2>
+    <p class="lead"><span data-en="The latest stable release is on GitHub Releases — signed build, install-over upgrade, data kept.">最新正式版在 GitHub Releases，签名构建，覆盖安装升级、数据保留。</span></p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/kiss2u/VaultBook/releases/latest">前往 Releases 下载</a>
-      <a class="btn btn-ghost" href="https://github.com/kiss2u/VaultBook">GitHub 仓库</a>
+      <a class="btn btn-primary" href="https://github.com/kiss2u/VaultBook/releases/latest"><span data-en="Get it from Releases">前往 Releases 下载</span></a>
+      <a class="btn btn-ghost" href="https://github.com/kiss2u/VaultBook"><span data-en="GitHub repository">GitHub 仓库</span></a>
     </div>
   </div>
 </section>
@@ -270,12 +273,32 @@
     <div class="flinks">
       <a href="https://github.com/kiss2u/VaultBook">GitHub</a>
       <a href="https://github.com/kiss2u/VaultBook/releases">Releases</a>
-      <a href="https://github.com/kiss2u/VaultBook/blob/main/LICENSE">许可证</a>
+      <a href="https://github.com/kiss2u/VaultBook/blob/main/LICENSE"><span data-en="License">许可证</span></a>
     </div>
-    <p>VaultBook 密匣 · 采用 MITNC-1.0 许可证发布</p>
+    <p><span data-en="VaultBook · Released under the MITNC-1.0 license">VaultBook 密匣 · 采用 MITNC-1.0 许可证发布</span></p>
     <p>Copyright (c) 2026 Joe (kiss2u) and Muse</p>
   </div>
 </footer>
 
+
+<script>
+(function(){
+  var nodes=document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){n.dataset.zh=n.textContent;});
+  function apply(lang){
+    nodes.forEach(function(n){n.textContent=(lang==='en')?n.dataset.en:n.dataset.zh;});
+    document.documentElement.lang=(lang==='en')?'en':'zh-CN';
+    document.title=(lang==='en')?'VaultBook — Your passwords and authenticator, in one place':'VaultBook 密匣 — 密码与验证器，一处安放';
+    document.getElementById('langToggle').textContent=(lang==='en')?'中文':'EN';
+    try{localStorage.setItem('vaultbook-lang',lang);}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('vaultbook-lang');}catch(e){}
+  var lang=saved||((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en');
+  apply(lang);
+  document.getElementById('langToggle').addEventListener('click',function(){
+    lang=(lang==='en')?'zh':'en'; apply(lang);
+  });
+})();
+</script>
 </body>
 </html>

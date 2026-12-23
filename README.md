@@ -1,5 +1,7 @@
 <div align="center">
 
+**中文 | [English](README.en.md)**
+
 # 密匣 · VaultBook
 
 **密码与验证器，一处安放。**
