@@ -18,7 +18,7 @@ javac -encoding UTF-8 -d "$OUT/core" \
     app/src/main/java/com/vaultbook/app/ui/OtpRowMetrics.java \
     app/src/main/java/com/vaultbook/app/core/CropGeometry.java \
     tests/CoreTest.java tests/ScanFxTest.java tests/ScanImages.java tests/ScanRealisticTest.java tests/CaptureWaitTest.java tests/CropGeometryTest.java tests/FlowTest.java tests/DraftStashTest.java tests/WebDavClient2T.java tests/BioCryptoTest.java tests/BioErrorTest.java tests/FieldValidateTest.java tests/JpegPassTest.java tests/PreviewScaleTest.java tests/CameraSizesTest.java tests/CameraFocusTest.java tests/PreviewAspectTest.java tests/PreviewMatrixTest.java tests/MergeTest.java tests/OtpRowLayoutTest.java tests/OtpPersistTest.java \
-    tests/SearchTest.java tests/AssociationTest.java tests/OtpFlowTest.java \
+    tests/SearchTest.java tests/AssociationTest.java tests/OtpFlowTest.java tests/UpdateCheckTest.java \
     2>&1 | grep -v -E 'warning|Note' || true
 java -cp "$OUT/core" CoreTest | tail -1
 java -cp "$OUT/core" ScanFxTest | tail -1
@@ -42,6 +42,7 @@ java -cp "$OUT/core" OtpPersistTest | tail -1
 java -cp "$OUT/core" SearchTest | tail -1
 java -cp "$OUT/core" AssociationTest | tail -1
 java -cp "$OUT/core" OtpFlowTest | tail -1
+java -cp "$OUT/core" UpdateCheckTest | tail -1
 
 echo "== qr =="
 QR_CP="app/libs/zxingcpp-classes.jar:app/libs/kotlin-stdlib-2.4.20.jar"

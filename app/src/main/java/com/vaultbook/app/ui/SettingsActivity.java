@@ -66,6 +66,15 @@ public class SettingsActivity extends BaseActivity {
         }));
         body.addView(Ui.caption(this, "附件照片单独加密存放，导出数据文件不含照片；如需完整迁移请使用“导出加密包”。"));
 
+        body.addView(section("更新"));
+        body.addView(rowCard("检查更新", "当前 " + versionName(), v -> UpdateManager.checkManual(this)));
+        body.addView(rowCard("启动时静默检查更新", app.prefs.silentUpdateCheck() ? "已开启" : "关闭",
+                v -> {
+                    app.prefs.setSilentUpdateCheck(!app.prefs.silentUpdateCheck());
+                    build();
+                }));
+        body.addView(Ui.caption(this, "更新来自 GitHub 正式发布，下载后校验签名一致才安装；静默检查每天最多一次，只在有新版本时提醒。"));
+
         body.addView(section("关于"));
         body.addView(rowCard("关于密匣", "版本 " + versionName() + " · 安全设计说明", v -> {
             startActivity(new Intent(this, AboutActivity.class));

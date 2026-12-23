@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 SDK="${ANDROID_HOME:-/opt/android-sdk}"
 BT="$SDK/build-tools/34.0.0"
 AJAR="$SDK/platforms/android-34/android.jar"
-NAME="VaultBook-1.0.37"
+NAME="VaultBook-1.0.38"
 KS="app/keystore/vaultbook.jks"
 KS_PASS="${KEYSTORE_PASSWORD:-android}"  # release: set KEYSTORE_PASSWORD secret; default only for generated debug keystore
 LIBS="app/libs/zxingcpp-classes.jar:app/libs/kotlin-stdlib-2.4.20.jar"
@@ -29,7 +29,7 @@ echo "[2/6] aapt2 link"
 "$BT/aapt2" link --java build/gen -o build/base.apk -I "$AJAR" \
   --manifest app/src/main/AndroidManifest.xml build/res.zip \
   --min-sdk-version 26 --target-sdk-version 34 \
-  --version-code 38 --version-name "1.0.37" --no-version-vectors
+  --version-code 39 --version-name "1.0.38" --no-version-vectors
 
 echo "[3/6] javac"
 # -source/-target 8 + -g:none keeps d8 happy with this toolchain.

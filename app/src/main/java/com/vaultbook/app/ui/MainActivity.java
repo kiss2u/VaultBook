@@ -64,6 +64,7 @@ public class MainActivity extends BaseActivity {
         buildShell();
         render();
         handleShareIntent(getIntent());
+        UpdateManager.checkSilent(this, app.prefs);
         if (app.getSession().vaultDoc().webdav.configured()
                 && app.getSession().vaultDoc().webdav.syncOnOpen) {
             autoSync();

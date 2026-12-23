@@ -36,6 +36,15 @@ public final class Prefs {
     public boolean useKeychainWrap() { return p.getBoolean("keychain_wrap", false); }
     public void setKeychainWrap(boolean v) { p.edit().putBoolean("keychain_wrap", v).apply(); }
 
+    public boolean silentUpdateCheck() { return p.getBoolean("silent_update_check", true); }
+    public void setSilentUpdateCheck(boolean v) { p.edit().putBoolean("silent_update_check", v).apply(); }
+
+    public long lastUpdateCheckAt() { return p.getLong("last_update_check_at", 0); }
+    public void setLastUpdateCheckAt(long v) { p.edit().putLong("last_update_check_at", v).apply(); }
+
+    public String lastNotifiedUpdate() { return p.getString("last_notified_update", ""); }
+    public void setLastNotifiedUpdate(String v) { p.edit().putString("last_notified_update", v).apply(); }
+
     public String getString(String k, String def) { return p.getString(k, def); }
     public void putString(String k, String v) { p.edit().putString(k, v).apply(); }
     public boolean getBool(String k, boolean def) { return p.getBoolean(k, def); }

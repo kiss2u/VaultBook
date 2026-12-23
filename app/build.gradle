@@ -10,8 +10,8 @@ android {
         applicationId "com.vaultbook.app"
         minSdk 26
         targetSdk 34
-        versionCode 38
-        versionName "1.0.37"
+        versionCode 39
+        versionName "1.0.38"
     }
 
     // Pure platform APIs: no AndroidX, no third-party libraries, so the build
