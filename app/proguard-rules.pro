@@ -1,0 +1,24 @@
+-keep class com.vaultbook.app.core.ScanFx { *; }
+-keep class com.vaultbook.app.core.Json { *; }
+-keep class com.vaultbook.app.core.Crypto { *; }
+-keep class com.vaultbook.app.core.Totp { *; }
+-keep class com.vaultbook.app.core.Base32 { *; }
+-keep class com.vaultbook.app.core.Base64 { *; }
+-keep class com.vaultbook.app.core.Merger { *; }
+-keep class com.vaultbook.app.core.PasswordGen { *; }
+-keep class com.vaultbook.app.core.qr.* { *; }
+-keep class com.vaultbook.app.core.AccountEntry { *; }
+-keep class com.vaultbook.app.core.OtpEntry { *; }
+-keep class com.vaultbook.app.core.VaultDoc { *; }
+-keep class com.vaultbook.app.core.WebDavConfig { *; }
+-keep class com.vaultbook.app.ui.ScanActivity { *; }
+-keep class com.vaultbook.app.io.SyncAlarmReceiver { *; }
+-keep class * extends android.content.BroadcastReceiver
+-keep class * implements java.util.Comparator
+-keepclassmembers class * {
+    @android.annotation.TargetApi <methods>;
+}
+-keepattributes Signature, InnerClasses, SourceFile, Exception, Annotation
+-keep,allowobfuscation @interface dagger.**
+-dontwarn javax.**
+-dontwarn kotlin.**

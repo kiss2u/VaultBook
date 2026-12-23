@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VaultBook.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/light_primary</item>
+        <item name="android:colorAccent">@color/light_accent</item>
+        <item name="android:colorBackground">@color/light_bg</item>
+        <item name="android:windowBackground">@color/light_bg</item>
+        <item name="android:statusBarColor">@color/light_bg</item>
+        <item name="android:navigationBarColor">@color/light_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="vbBackground">@color/light_bg</item>
+        <item name="vbSurface">@color/light_surface</item>
+        <item name="vbSurfaceHigh">@color/light_surface_high</item>
+        <item name="vbTextPrimary">@color/light_text</item>
+        <item name="vbTextSecondary">@color/light_text2</item>
+        <item name="vbPrimary">@color/light_primary</item>
+        <item name="vbAccent">@color/light_accent</item>
+        <item name="vbDanger">@color/light_danger</item>
+        <item name="vbSuccess">@color/light_success</item>
+        <item name="vbDivider">@color/light_divider</item>
+        <item name="vbInput">@color/light_input</item>
+        <item name="vbWarning">@color/light_warning</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
+    </style>
+
+    <style name="Theme.VaultBook.Dark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/dark_primary</item>
+        <item name="android:colorAccent">@color/dark_accent</item>
+        <item name="android:colorBackground">@color/dark_bg</item>
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="vbBackground">@color/dark_bg</item>
+        <item name="vbSurface">@color/dark_surface</item>
+        <item name="vbSurfaceHigh">@color/dark_surface_high</item>
+        <item name="vbTextPrimary">@color/dark_text</item>
+        <item name="vbTextSecondary">@color/dark_text2</item>
+        <item name="vbPrimary">@color/dark_primary</item>
+        <item name="vbAccent">@color/dark_accent</item>
+        <item name="vbDanger">@color/dark_danger</item>
+        <item name="vbSuccess">@color/dark_success</item>
+        <item name="vbDivider">@color/dark_divider</item>
+        <item name="vbInput">@color/dark_input</item>
+        <item name="vbWarning">@color/dark_warning</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
+    </style>
+
+    <style name="VbTextTitle">
+        <item name="android:textColor">?attr/vbTextPrimary</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="VbTextBody">
+        <item name="android:textColor">?attr/vbTextPrimary</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="VbTextSecondary">
+        <item name="android:textColor">?attr/vbTextSecondary</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="VbTextCaption">
+        <item name="android:textColor">?attr/vbTextSecondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="VbBtnPrimary">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/bg_btn_primary</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="VbBtnGhost">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/bg_btn_ghost</item>
+        <item name="android:textColor">?attr/vbTextPrimary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="VbInput">
+        <item name="android:layout_height">50dp</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:textColor">?attr/vbTextPrimary</item>
+        <item name="android:textColorHint">?attr/vbTextSecondary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:singleLine">true</item>
+    </style>
+    <style name="VbLabel">
+        <item name="android:textColor">?attr/vbTextSecondary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <style name="VbTab">
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="VbIconButton">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">@drawable/bg_icon_button</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

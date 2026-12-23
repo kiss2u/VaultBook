@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="vbBackground" format="color" />
+    <attr name="vbSurface" format="color" />
+    <attr name="vbSurfaceHigh" format="color" />
+    <attr name="vbTextPrimary" format="color" />
+    <attr name="vbTextSecondary" format="color" />
+    <attr name="vbPrimary" format="color" />
+    <attr name="vbAccent" format="color" />
+    <attr name="vbDanger" format="color" />
+    <attr name="vbSuccess" format="color" />
+    <attr name="vbDivider" format="color" />
+    <attr name="vbInput" format="color" />
+    <attr name="vbWarning" format="color" />
+</resources>

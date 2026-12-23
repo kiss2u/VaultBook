@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="light_bg">#F4F6FA</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_surface_high">#EEF2F8</color>
+    <color name="light_text">#141821</color>
+    <color name="light_text2">#6A7381</color>
+    <color name="light_primary">#2F6FED</color>
+    <color name="light_accent">#6D4AFF</color>
+    <color name="light_danger">#D93636</color>
+    <color name="light_success">#1F8F4E</color>
+    <color name="light_divider">#DDE3EC</color>
+    <color name="light_input">#F0F3F8</color>
+    <color name="light_warning">#B26B00</color>
+
+    <color name="dark_bg">#0C0F14</color>
+    <color name="dark_surface">#151A22</color>
+    <color name="dark_surface_high">#1D2430</color>
+    <color name="dark_text">#E8EDF4</color>
+    <color name="dark_text2">#8B95A5</color>
+    <color name="dark_primary">#5B93FF</color>
+    <color name="dark_accent">#9B7BFF</color>
+    <color name="dark_danger">#FF6B6B</color>
+    <color name="dark_success">#4ED18A</color>
+    <color name="dark_divider">#242C39</color>
+    <color name="dark_input">#1A212B</color>
+    <color name="dark_warning">#FFC061</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="ripple_light">#33000000</color>
+    <color name="ripple_dark">#40FFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="avatar_blue">#3B7DED</color>
+    <color name="avatar_purple">#7C5CFC</color>
+    <color name="avatar_green">#25A56A</color>
+    <color name="avatar_orange">#D98324</color>
+    <color name="avatar_red">#D9464A</color>
+    <color name="avatar_teal">#1F9AA8</color>
+    <color name="avatar_pink">#C2488F</color>
+    <color name="avatar_indigo">#5468D4</color>
+</resources>

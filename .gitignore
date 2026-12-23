@@ -1,0 +1,12 @@
+*.jks
+*.keystore
+app/keystore/
+app/libs/*.jar
+app/src/main/jniLibs/
+app/src/main/res/mipmap-*/ic_launcher*.png
+build/
+dist/
+tmp/
+.gradle/
+*.apk
+local.properties

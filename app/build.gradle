@@ -1,0 +1,55 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.vaultbook.app"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.vaultbook.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 38
+        versionName "1.0.37"
+    }
+
+    // Pure platform APIs: no AndroidX, no third-party libraries, so the build
+    // works fully offline and the APK stays tiny.
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile "src/main/AndroidManifest.xml"
+            java.srcDirs = ["src/main/java"]
+            res.srcDirs = ["src/main/res"]
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    packagingOptions {
+        resources.excludes += ["META-INF/*.kotlin_module"]
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        // Nothing extra: the app has no dependencies.
+    }
+}
