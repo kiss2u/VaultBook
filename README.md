@@ -9,7 +9,7 @@
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-green.svg)](#下载安装)
 [![Build](https://github.com/kiss2u/VaultBook/actions/workflows/build.yml/badge.svg)](https://github.com/kiss2u/VaultBook/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/kiss2u/VaultBook)](https://github.com/kiss2u/VaultBook/releases/latest)
+[![Version](https://img.shields.io/github/v/release/kiss2u/VaultBook?label=version&color=blue)](https://github.com/kiss2u/VaultBook/releases)
 
 </div>
 
