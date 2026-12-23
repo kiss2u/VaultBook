@@ -8,6 +8,22 @@
 
 APK：`dist/VaultBook-1.0.0.apk`（minSdk 26 / targetSdk 34，纯平台 API，无 AndroidX、无第三方库）
 
+## 演示视频
+
+28 秒演示：解锁、账号与验证器合一、动态码实时刷新、扫码添加、跨查搜索、完全离线备份（无隐私风险，数据不出手机、不上云）。
+
+<img src="docs/screenshots/demo-poster.svg" width="270" alt="VaultBook 演示视频封面">
+
+## 界面截图
+
+<p>
+<img src="docs/screenshots/accounts.svg" width="240" alt="账号列表：账号与关联验证器动态码同屏">
+<img src="docs/screenshots/authenticator.svg" width="240" alt="验证器动态码与倒计时">
+<img src="docs/screenshots/scanner.svg" width="240" alt="扫码添加">
+</p>
+
+账号列表与关联验证器动态码同屏 · 验证器动态码倒计时 · 扫码添加（也可从图片识别）
+
 ## 功能
 
 **账号**
