@@ -14,6 +14,14 @@ APK：`dist/VaultBook-1.0.0.apk`（minSdk 26 / targetSdk 34，纯平台 API，�
 
 <img src="docs/screenshots/demo-poster.svg" width="270" alt="VaultBook 演示视频封面">
 
+
+
+https://github.com/user-attachments/assets/ed620995-34b1-40ec-bb12-c2ae1848ecff
+
+
+
+
+
 ## 界面截图
 
 <p>
