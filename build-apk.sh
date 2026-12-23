@@ -83,6 +83,7 @@ cp app/src/main/jniLibs/arm64-v8a/libzxingcpp_android.so build/apk-lib/lib/arm64
 echo "[6/6] sign"
 if [ ! -f "$KS" ]; then
   echo "creating debug keystore"
+  mkdir -p "$(dirname "$KS")"
   keytool -genkeypair -keystore "$KS" -alias vaultbook -keyalg RSA -keysize 2048 \
     -validity 10000 -storepass "$KS_PASS" -keypass "$KS_PASS" \
     -dname "CN=VaultBook, OU=Personal, O=VaultBook, L=Local, ST=Local, C=CN"
