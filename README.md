@@ -11,8 +11,6 @@
 [![Build](https://github.com/kiss2u/VaultBook/actions/workflows/build.yml/badge.svg)](https://github.com/kiss2u/VaultBook/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/kiss2u/VaultBook)](https://github.com/kiss2u/VaultBook/releases/latest)
 
-作者：Joe 与 Muse
-
 </div>
 
 ---
